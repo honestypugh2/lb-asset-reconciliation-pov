@@ -1,0 +1,18 @@
+# Copy to config/rules.local.yaml (git-ignored) and replace the placeholders with customer values.
+# Lists replace the base list; nested mappings merge. Run `make check-config` afterwards.
+
+# For an approved historical baseline, preserve its effective rule version in this private overlay.
+# rule_version: "<approved-reference-rule-version>"
+
+users:
+  # If overriding shared_login_patterns, provide the complete list: lists replace, not append.
+  # Preserve approved customer prefixes here when the public base uses generic placeholders.
+  # Users expected to use more than one device (One Device Policy exceptions).
+  multi_device_exceptions:
+    - "<userid-1>"
+    - "<userid-2>"
+
+# Assignment decisions Asset Management already made. Used ONLY to suggest an assignee in Report 4.
+known_assignment_rules:
+  - {model_contains: "<model-substring>", s1_site_contains: "<site-substring>", suggest: "<owner-userid>", basis: "<approved-rule-reference>"}
+  - {login_equals: "<shared-login>", suggest: "<owner-userid>", basis: "<approved-rule-reference>"}

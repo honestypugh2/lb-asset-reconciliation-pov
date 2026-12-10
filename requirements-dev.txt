@@ -1,0 +1,2 @@
+# Preferred: `make setup` (uv sync --group dev). Run pip from the repository root.
+.[dev]

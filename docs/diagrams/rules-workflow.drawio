@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="rules-workflow" name="Rules-only workflow">
+    <mxGraphModel adaptiveColors="auto" grid="1" gridSize="10" page="1" pageWidth="900" pageHeight="850">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Rules-only workflow - local and deterministic" style="text;html=1;fontSize=20;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="20" y="10" width="850" height="40" as="geometry"/></mxCell>
+        <mxCell id="exports" value="Approved snapshot exports&#xa;ALM / CMDB / discovery" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f3eeff;strokeColor=#b9a6f0;fontSize=16;" vertex="1" parent="1"><mxGeometry x="70" y="70" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="rules" value="Effective rules&#xa;Base + optional private overlay" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3eeff;strokeColor=#b9a6f0;fontSize=16;" vertex="1" parent="1"><mxGeometry x="410" y="70" width="250" height="70" as="geometry"/></mxCell>
+        <mxCell id="validate" value="Load and validate contracts&#xa;Required columns / row values" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=16;" vertex="1" parent="1"><mxGeometry x="70" y="190" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="badinput" value="Missing required columns?&#xa;Stop; surface input error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontSize=16;" vertex="1" parent="1"><mxGeometry x="410" y="190" width="250" height="70" as="geometry"/></mxCell>
+        <mxCell id="normalize" value="Normalize serial keys&#xa;Resolve duplicates / report corrections" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=16;" vertex="1" parent="1"><mxGeometry x="70" y="310" width="240" height="80" as="geometry"/></mxCell>
+        <mxCell id="reports" value="Build deterministic reports&#xa;Flags + reasons / status / mismatches&#xa;Supporting and DQ sheets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=16;" vertex="1" parent="1"><mxGeometry x="70" y="435" width="240" height="90" as="geometry"/></mxCell>
+        <mxCell id="checks" value="Optional YAML checks&#xa;Separate X_ sheets&#xa;Pandas default / Polars pilot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2f4f7;strokeColor=#b8c0cc;fontSize=16;" vertex="1" parent="1"><mxGeometry x="410" y="315" width="250" height="80" as="geometry"/></mxCell>
+        <mxCell id="spec" value="Specification PASS?&#xa;Fixed columns / order / reasons" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff9db;strokeColor=#e9d58a;fontSize=16;" vertex="1" parent="1"><mxGeometry x="70" y="570" width="240" height="100" as="geometry"/></mxCell>
+        <mxCell id="stopspec" value="FAIL: stop before writing&#xa;Explicit --no-strict override exists&#xa;Never treat FAIL as verified" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontSize=16;" vertex="1" parent="1"><mxGeometry x="410" y="580" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="write" value="Write private standard run&#xa;Excel / CSV / manifest / evidence" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#66a36f;fontSize=16;" vertex="1" parent="1"><mxGeometry x="70" y="725" width="240" height="80" as="geometry"/></mxCell>
+        <mxCell id="review" value="Asset Management verifies&#xa;Optional separate review companions&#xa;No source-system updates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#66a36f;fontSize=16;" vertex="1" parent="1"><mxGeometry x="410" y="725" width="250" height="80" as="geometry"/></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="exports" target="validate"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="Invalid schema" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;endArrow=block;" edge="1" parent="1" source="validate" target="badinput"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="Valid schema; retain row findings" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;endArrow=block;" edge="1" parent="1" source="validate" target="normalize"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="normalize" target="reports"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="Rule configuration" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;endArrow=block;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="rules" target="reports"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="720" y="105"/><mxPoint x="720" y="480"/></Array></mxGeometry></mxCell>
+        <mxCell id="e6" value="Selected checks" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;dashed=1;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="exports" target="checks"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="350" y="105"/><mxPoint x="350" y="355"/></Array></mxGeometry></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="reports" target="spec"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="No" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;endArrow=block;" edge="1" parent="1" source="spec" target="stopspec"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="Yes" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;endArrow=block;" edge="1" parent="1" source="spec" target="write"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="Additional sheets" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;dashed=1;endArrow=block;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="checks" target="write"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="780" y="355"/><mxPoint x="780" y="700"/><mxPoint x="350" y="700"/><mxPoint x="350" y="765"/></Array></mxGeometry></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="write" target="review"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

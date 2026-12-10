@@ -1,0 +1,13 @@
+{
+  "name": "lb-asset-reconciliation-pov",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "postCreateCommand": "pip install uv && uv sync --frozen --all-extras --group dev && uv run pre-commit install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["charliermarsh.ruff", "ms-python.python", "ms-python.vscode-pylance", "ms-azuretools.vscode-bicep"]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "charliermarsh.ruff",
+    "ms-toolsai.jupyter",
+    "mechatroniks.rainbow-csv",
+    "redhat.vscode-yaml",
+    "TeamsDevApp.vscode-ai-foundry",
+    "ms-windows-ai-studio.windows-ai-studio",
+    "ms-azuretools.vscode-azureresourcegroups",
+    "ms-vscode-remote.remote-wsl",
+    "ms-azuretools.vscode-bicep",
+    "ms-azuretools.azure-dev",
+    "ms-vscode.azurecli"
+  ]
+}

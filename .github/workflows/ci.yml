@@ -1,0 +1,55 @@
+name: Validate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      # Actions pinned by full commit SHA.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: astral-sh/setup-uv@6b9c6063abd6010835644d4c2e1bef4cf5cd0fca
+        with:
+          version: "0.12.23"
+          enable-cache: true
+      - run: make setup
+      - run: make lint format-check typecheck test test-security check-config secret-scan
+      - run: make dependency-scan
+      - run: make sbom
+      - run: make bicep
+
+  demonstrate-guards-block-bad-input:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@6b9c6063abd6010835644d4c2e1bef4cf5cd0fca
+        with:
+          version: "0.12.23"
+      - run: make setup
+      - name: A rules file with a typo must be rejected before any data is read
+        shell: bash
+        run: |
+          printf 'rule_version: "x"\nstatus: {expected_when_discovered: {install_status: in use}}\ntypo_section: {}\n' > /tmp/bad.yaml
+          set +e; uv run lbrecon --check-config --config /tmp/bad.yaml; status=$?; set -e
+          test "$status" -eq 1
+      - name: A customer e-mail address in a committable file must fail the customer-neutrality scan
+        shell: bash
+        run: |
+          printf 'contact %s@%s\n' someone example.gov > docs/planted.md
+          set +e; uv run python scripts/scan_public.py; status=$?; set -e
+          rm docs/planted.md
+          test "$status" -eq 1

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Azure Developer CLI (azd) project. Provisions EVERYTHING the optional Microsoft Foundry layer needs:
+#   resource group, Log Analytics, Application Insights, Foundry resource + project, model deployments,
+#   and the Foundry User role for you. The reconciliation engine itself needs no Azure resources.
+#
+#   azd auth login
+#   azd up            # first time: asks for an environment name, subscription and region
+#   make foundry-check
+#   azd down --purge  # remove everything when the PoV is finished
+name: lb-asset-reconciliation-pov
+metadata:
+  template: lb-asset-reconciliation-pov@0.3.4
+infra:
+  provider: bicep
+  path: infra
+  module: main
+hooks:
+  preprovision:
+    posix:
+      shell: sh
+      run: ./scripts/azd_preprovision.sh
+      interactive: false
+      continueOnError: false
+  postprovision:
+    posix:
+      shell: sh
+      run: ./scripts/azd_postprovision.sh
+      interactive: false
+      continueOnError: false

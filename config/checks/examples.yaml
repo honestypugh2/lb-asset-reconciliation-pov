@@ -1,0 +1,61 @@
+# Example historical checks: reuse the engine for new questions without changing code.
+# Run:  make checks          (adds X_ sheets to the normal run)
+#       make checks-only     (a separate workbook with only these checks)
+# Each check is validated before any data is read (src/lbrecon/checks.py). Values compare trimmed and
+# case-insensitively. Sources: alm (alm_asset), cmdb (cmdb_ci), s1 (S1_last_logged).
+version: "1.0"
+checks:
+  - id: computer_name_vs_ci_name
+    kind: compare
+    title: SentinelOne computer name differs from the ALM configuration name
+    why: Oct 29 category 2, bad configuration names. The configuration name should be the device's computer name.
+    left: s1
+    right: alm
+    pairs:
+      - {left: Name, right: ci.name}
+    show: [Site Name]
+
+  - id: ci_pending_but_discovered
+    kind: presence
+    title: CI recorded as Pending Install, In Transit or In Stock but active in discovery
+    why: Oct 29 category 3, bad status, checked on the configuration item side.
+    left: cmdb
+    right: s1
+    where:
+      - {column: install_status, in: [pending install, in transit, in stock]}
+    report_when: present
+    show: [name, install_status, asset.substatus, location]
+
+  - id: deployed_no_user
+    kind: rule
+    title: Deployed and in-use asset with no assigned user
+    why: An in-service computer should have an accountable user.
+    source: alm
+    where:
+      - {column: install_status, in: [in use]}
+      - {column: substatus, in: [deployed]}
+      - {column: assigned_to, blank: true}
+    show: [ci.name, model.display_name, location]
+
+  - id: location_department_alignment
+    kind: compare
+    title: Asset and CI disagree on location or department
+    why: Same physical device, so location and department should match across the two records.
+    left: alm
+    right: cmdb
+    pairs:
+      - {left: location, right: location}
+      - {left: department, right: department}
+    where:
+      - {column: install_status, not_in: [retired]}
+    show: [ci.name]
+
+  - id: missing_received_date
+    kind: rule
+    title: Active asset with no received date
+    why: Received date drives age and replacement planning.
+    source: alm
+    where:
+      - {column: ref_alm_hardware.u_received_date, blank: true}
+      - {column: install_status, not_in: [retired]}
+    show: [ci.name, install_status, substatus]

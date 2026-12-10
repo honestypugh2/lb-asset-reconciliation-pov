@@ -1,0 +1,141 @@
+[project]
+name = "lbrecon"
+version = "0.3.4"
+description = "Hardware asset reconciliation: one-time historical validation (read-only)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+# Core engine: runs fully offline on an approved device. No Azure packages needed.
+dependencies = [
+    "pandas>=3.1.1,<4",
+    "openpyxl>=3.1.5,<4",
+    "pyyaml>=6.0.2,<7",
+    "pydantic>=2.14.4,<3",
+]
+
+[project.optional-dependencies]
+# Optional Microsoft Foundry layer (summary, triage, evaluation, analyst agent)
+foundry = [
+    "azure-ai-projects>=2.11.0,<3",
+    "azure-identity>=1.27.0,<2",
+    "openai>=3.59.0,<4",
+    "pydantic-settings>=2.16.3,<3",
+    "python-dotenv>=1.0.1,<2",
+    "azure-monitor-opentelemetry>=1.8.12,<2",
+]
+# Hold the meta-package at the unaffected version until Microsoft updates its security guidance.
+workflow = ["agent-framework==1.26.0"]
+polars = ["polars==2.2.0"]
+dev = [
+    "ruff>=0.17.3,<1",
+    "pyright>=1.1.414,<2",
+    "pytest>=9.2.0,<10",
+    "pytest-cov>=7.1.0,<8",
+    "pre-commit>=4.7.0,<5",
+    "pip-audit>=2.10.1,<3",
+    "pandas-stubs",
+    "types-PyYAML",
+]
+
+[project.scripts]
+lbrecon = "lbrecon.cli:main"
+
+[dependency-groups]
+dev = ["lbrecon[dev]"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lbrecon"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/rules.yaml" = "lbrecon/rules.yaml"
+
+[tool.uv]
+package = true
+
+# ----------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "foundry", "scripts", "workflows", "tests"]
+extend-exclude = ["data", "output"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",   # pycodestyle, pyflakes
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "SIM",           # simplify
+    "C4",            # comprehensions
+    "RUF",           # ruff-specific
+    "PTH",           # pathlib
+    "S",             # bandit security rules
+    "N",             # naming
+    "PD",            # pandas-vet
+    "PL",            # pylint subset
+    "TID",           # tidy imports
+]
+ignore = [
+    "PLR0912", "PLR0913", "PLR0915", "PLR2004",  # report builders are long by nature; magic values are spec text
+    "PLR0917",                                     # report builders intentionally take positional frames
+    "S101",                                        # asserts are used in tests
+    "E501",                                        # ruff format owns line length; long strings are spec text
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/lbrecon/checks.py" = ["PLC0415"]  # optional backend import, never needed by default runs
+"tests/**" = ["S", "PLR", "N802", "PLC0415"]
+"foundry/**" = ["T201", "PLC0415"]
+"scripts/**" = ["T201", "PLC0415"]
+"workflows/**" = ["PLC0415"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+# ----------------------------------------------------------------- pyright
+# Engine (src/) is checked in STRICT mode.
+# pandas' dynamic typing produces "partially unknown" noise (Series | DataFrame unions), so only the
+# reportUnknown* family is lowered to warnings.
+# foundry/, scripts/, workflows/ and tests/ are checked in standard mode by pyrightconfig.extras.json.
+[tool.pyright]
+include = ["src"]
+exclude = ["data", "output", ".venv"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+reportUnknownMemberType = "warning"
+reportUnknownArgumentType = "warning"
+reportUnknownVariableType = "warning"
+reportUnknownParameterType = "warning"
+reportUnknownLambdaType = "warning"
+reportMissingTypeStubs = "warning"
+
+# ----------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+minversion = "9.0"
+pythonpath = [".", "src", "scripts"]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = [
+    "unit: fast isolated rule and config tests (synthetic data)",
+    "contract: report columns match the project specification",
+    "security: read-only, customer-neutral and guardrail invariants",
+    "integration: needs a live Foundry project (opt-in, skipped by default)",
+]
+filterwarnings = ["error::pydantic.warnings.PydanticDeprecatedSince20"]
+
+[tool.coverage.run]
+source = ["lbrecon"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+skip_empty = true
+fail_under = 85

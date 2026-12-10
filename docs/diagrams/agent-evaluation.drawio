@@ -1,0 +1,20 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="agent-evaluation" name="Saved policy-agent evaluation">
+    <mxGraphModel grid="1" page="1" pageWidth="1200" pageHeight="850"><root>
+      <mxCell id="0"/><mxCell id="1" parent="0"/>
+      <mxCell id="saved" value="Existing policy-agent output&#10;Guarded decisions + immutable provenance" tooltip="foundry/agent_hybrid.py writes the original tagged results and manifest. Evaluation never creates or reruns an agent." style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;" vertex="1" parent="1"><mxGeometry x="40" y="50" width="330" height="90" as="geometry"/></mxCell>
+      <mxCell id="truth" value="Independent reviewed labels&#10;Action + expected user if suggesting" tooltip="No model-generated ownership truth. No bundled private answer key." style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="700" y="50" width="330" height="90" as="geometry"/></mxCell>
+      <mxCell id="prepare" value="Local verification + per-row tokens&#10;Match hashes and unique serial keys&#10;Keep raw identifiers local" tooltip="foundry/evaluate_agent.py prepare: independent labels joined to final guarded decisions. Missing/error predictions remain visible." style="rounded=1;whiteSpace=wrap;fillColor=#dff4f8;strokeColor=#0891b2;" vertex="1" parent="1"><mxGeometry x="370" y="200" width="360" height="110" as="geometry"/></mxCell>
+      <mxCell id="local" value="LOCAL option&#10;No network or model&#10;Precision, coverage and agreement" tooltip="mode=local. Also used by mode=both and explicit transient-availability fallback." style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;" vertex="1" parent="1"><mxGeometry x="90" y="410" width="310" height="110" as="geometry"/></mxCell>
+      <mxCell id="managed" value="MANAGED Foundry Evals&#10;Precomputed tokenized decisions&#10;Exact action / decision graders" tooltip="mode=foundry, both or fallback requires explicit --allow-cloud. Evals API, string_check graders, persisted eval/run IDs. No Code Interpreter or LLM judge." style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;" vertex="1" parent="1"><mxGeometry x="700" y="410" width="330" height="110" as="geometry"/></mxCell>
+      <mxCell id="review" value="Human quality review&#10;Separate local and managed outcomes&#10;No fleet ownership-accuracy claim" tooltip="both requires both backends. fallback explicitly reports degraded local-only scoring with exit 2, not managed success. No source-system writes." style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="370" y="680" width="360" height="110" as="geometry"/></mxCell>
+      <mxCell id="a" edge="1" source="saved" target="prepare" parent="1" style="endArrow=block;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="b" edge="1" source="truth" target="prepare" parent="1" style="endArrow=block;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="c" edge="1" source="prepare" target="local" parent="1" style="endArrow=block;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="d" edge="1" source="prepare" target="managed" parent="1" style="endArrow=block;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e" value="Explicit availability fallback only" edge="1" source="managed" target="local" parent="1" style="endArrow=block;dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="f" edge="1" source="local" target="review" parent="1" style="endArrow=block;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="g" edge="1" source="managed" target="review" parent="1" style="endArrow=block;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    </root></mxGraphModel>
+  </diagram>
+</mxfile>

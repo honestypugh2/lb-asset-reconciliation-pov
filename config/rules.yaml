@@ -1,0 +1,78 @@
+# Base rule configuration (committed, customer-neutral: no personal identifiers).
+# Customer-specific people live in config/rules.local.yaml (git-ignored) and are merged over this file.
+# rule_version and the SHA-256 of every rules file are written to each run manifest.
+rule_version: "0.2.2"
+
+matching:
+  # Serial keys: trim, uppercase, remove internal spaces/dashes.
+  strip_chars: " -"
+  # Apple barcode artifact: a scanned serial with a leading "S" (e.g. SC02XK1ABCD -> C02XK1ABCD).
+  # Applied ONLY when the stripped value exists in the other source; always reported as a DQ finding.
+  leading_s_fix: true
+
+status:
+  # Historical defaults are retained; opt into final-period assessment in a private overlay.
+  discovery_basis: "any_snapshot"  # or "final_snapshot"; presence is not proof of activity
+  unlisted_undiscovered: "no_action"  # or "review" for conservative exception routing
+  # Default expected values; confirm against the customer's export vocabulary.
+  expected_when_discovered:
+    install_status: "in use"
+    substatus: "deployed"
+  # Not discovered + one of these combinations = no action needed.
+  no_action_when_not_discovered:
+    - {install_status: "retired", substatus: "disposed"}
+    - {install_status: "retired", substatus: ""}
+    - {install_status: "missing", substatus: "lost"}
+    - {install_status: "missing", substatus: "stolen"}
+  # Discovered + one of these = high-priority review (device is active but recorded as gone).
+  high_priority_when_discovered:
+    - "retired"
+    - "missing"
+    - "in stock"
+    - "in transit"
+
+users:
+  # ALM / CMDB assigned_to looks like "First Last (userid)". The user id inside parentheses is compared,
+  # case-insensitively, with SentinelOne "Last Logged in User".
+  assigned_id_regex: "\\(([^()]+)\\)\\s*$"
+  multiuser_prefix: "multiuser"
+  # Generic / shared / admin logins: evidence is labeled SHARED, never used to propose an owner.
+  # Put organization-specific account names and department prefixes in the private overlay.
+  shared_login_patterns:
+    - "^administrator$"
+    - "^setupadmin$"
+    - "^\\d+x?$"       # numeric badge-style logins
+    - "^elevated-"     # generic elevated-account prefix; customize in a private overlay
+    - "admin"
+  # Minimum distinct devices for the One Device Policy flag (shared logins excluded).
+  multi_device_threshold: 2
+  # Users expected to use multiple devices. PERSONAL IDS DO NOT GO HERE:
+  # set them in config/rules.local.yaml (git-ignored). See config/rules.local.example.yaml.
+  multi_device_exceptions: []
+
+device_class:
+  # Scope is computers. Records are TAGGED, not removed, so Asset Management can filter.
+  non_computer_model_patterns:
+    - "chromebook"
+    - "ipad"
+    - "tablet"
+    - "monitor"
+    - "printer"
+    - "dock"
+    - "phone"
+    - "galaxy tab"
+    - "virtual"        # VMware Virtual Platform - not a physical device
+
+# Lifecycle grouping used to filter reports.
+lifecycle:
+  inactive_status: ["retired"]
+  inactive_substatus: ["disposed", "pending disposal", "sold"]
+
+# Assignment decisions Asset Management already made (used ONLY to populate suggested_assignee;
+# Asset Management still verifies every row). Customer-specific: set them in config/rules.local.yaml.
+known_assignment_rules: []
+
+# Suggest the observed login as assignee only when evidence is consistent.
+suggestion:
+  min_observations: 2          # snapshots in which the device was seen
+  require_single_login: true   # exactly one distinct non-shared login across all observations

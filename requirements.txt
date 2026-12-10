@@ -1,0 +1,3 @@
+# Core engine only, for an offline/approved device installed with pip (Python 3.12+).
+# Preferred: `make setup` (uv, locked). Run pip from the repository root.
+.

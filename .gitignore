@@ -1,0 +1,56 @@
+# Customer data and outputs - NEVER commit
+data/raw/**
+!data/raw/README.md
+output/**
+!output/.gitkeep
+*.csv
+*.xlsx
+!tests/fixtures/*.csv
+*.zip
+data/truth/**
+data/**/*.html
+data/**/*.htm
+data/private/**
+# Private presentation drafts placed at the workspace root
+/*.html
+/*.htm
+*:Zone.Identifier
+expected/**
+engagement-notes/**
+# Local project-authoring instructions and generation history are not deliverables
+project-authoring/**
+AGENTS.md
+CLAUDE.md
+.agents/**
+.copilot/**
+.claude/**
+.github/copilot-instructions.md
+.github/instructions/**
+.github/prompts/**
+.github/agents/**
+.github/skills/**
+# Legacy engagement documentation must not be reintroduced
+docs/ALIGNMENT.md
+docs/ASSUMPTIONS.md
+docs/PLAN.md
+docs/WORKSHOP_CARRYOVER.md
+docs/REPRODUCE_V3.md
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Secrets and Customer-specific rules (user ids) - NEVER commit
+.env
+.env.azure
+.env*
+!.env.example
+.azure/
+config/*.local.yaml
+config/*.local.*
+!config/*.local.example.*
+.coverage
+coverage.xml
+artifacts/
+.mypy_cache/

@@ -1,0 +1,4 @@
+# Optional Foundry layer. Preferred: `uv sync --extra foundry`.
+# Run pip from the repository root; dependency constraints live in pyproject.toml.
+.[foundry]
+# Pattern A (local models): Foundry Local SDK is optional; Ollama needs no package.

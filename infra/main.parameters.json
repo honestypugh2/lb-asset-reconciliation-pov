@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "principalId": { "value": "${AZURE_PRINCIPAL_ID}" },
+    "principalType": { "value": "${AZURE_PRINCIPAL_TYPE=User}" },
+    "deployModelRouter": { "value": "${DEPLOY_MODEL_ROUTER=true}" },
+    "deployChatModel": { "value": "${DEPLOY_CHAT_MODEL=true}" },
+    "chatModelName": { "value": "${CHAT_MODEL_NAME=gpt-4.1-mini}" },
+    "chatModelVersion": { "value": "${CHAT_MODEL_VERSION=2025-04-14}" },
+    "chatModelCapacity": { "value": "${CHAT_MODEL_CAPACITY=50}" },
+    "extraModelName": { "value": "${EXTRA_MODEL_NAME=}" },
+    "connectAppInsights": { "value": "${CONNECT_APPINSIGHTS=false}" }
+  }
+}

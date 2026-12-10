@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="480" viewBox="0 0 1600 480" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Hardware Asset Reconciliation</title>
+  <desc id="description">Local CSV exports flow through deterministic validation into reviewable reports. Read-only by design, with human review of every proposed change.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#152B3D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="58" y1="0" x2="1542" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#A5B4FC" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="480" rx="24" fill="url(#background)"/>
+  <rect width="1600" height="480" rx="24" fill="url(#grid)"/>
+  <path d="M58 2H1542" stroke="url(#accent)" stroke-width="4"/>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <text x="64" y="77" fill="#5EEAD4" font-size="17" font-weight="700" letter-spacing="3">LOCAL EXPORTS. CLEAR EVIDENCE.</text>
+    <text x="60" y="163" fill="#F8FAFC" font-size="68" font-weight="700" letter-spacing="-2">Hardware Asset</text>
+    <text x="60" y="241" fill="#F8FAFC" font-size="68" font-weight="700" letter-spacing="-2">Reconciliation</text>
+    <text x="64" y="295" fill="#CBD5E1" font-size="23">Compare exports. Surface differences.</text>
+    <text x="64" y="329" fill="#CBD5E1" font-size="23">Make every proposed change reviewable.</text>
+    <g font-size="16" font-weight="600">
+      <rect x="64" y="377" width="136" height="38" rx="19" fill="#5EEAD4" fill-opacity=".09" stroke="#5EEAD4" stroke-opacity=".35"/>
+      <text x="132" y="402" text-anchor="middle" fill="#99F6E4">READ-ONLY</text>
+      <rect x="214" y="377" width="180" height="38" rx="19" fill="#A5B4FC" fill-opacity=".09" stroke="#A5B4FC" stroke-opacity=".35"/>
+      <text x="304" y="402" text-anchor="middle" fill="#C7D2FE">DETERMINISTIC</text>
+      <rect x="408" y="377" width="176" height="38" rx="19" fill="#CBD5E1" fill-opacity=".06" stroke="#CBD5E1" stroke-opacity=".25"/>
+      <text x="496" y="402" text-anchor="middle" fill="#E2E8F0">HUMAN REVIEW</text>
+    </g>
+    <rect x="875" y="82" width="662" height="316" rx="24" fill="#0B1224" fill-opacity=".5" stroke="#64748B" stroke-opacity=".3"/>
+    <text x="907" y="120" fill="#94A3B8" font-size="14" font-weight="600" letter-spacing="2">OFFLINE VALIDATION PIPELINE</text>
+    <g stroke="#5EEAD4" stroke-width="2">
+      <path d="M1041 230H1103M1285 230H1347" stroke-opacity=".6"/>
+      <path d="m1095 223 8 7-8 7m244-14 8 7-8 7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <rect x="922" y="168" width="106" height="120" rx="12" fill="#16293B" stroke="#64748B"/>
+    <rect x="913" y="159" width="106" height="120" rx="12" fill="#16293B" stroke="#64748B"/>
+    <rect x="904" y="150" width="106" height="120" rx="12" fill="#132436" stroke="#5EEAD4" stroke-opacity=".8"/>
+    <text x="921" y="183" fill="#99F6E4" font-size="18" font-weight="700">CSV</text>
+    <g stroke="#94A3B8" stroke-opacity=".6">
+      <path d="M921 200H993M921 219H993M921 238H993M944 200V249M970 200V249"/>
+    </g>
+    <rect x="1117" y="155" width="154" height="150" rx="24" fill="#5EEAD4" fill-opacity=".07" stroke="#5EEAD4" stroke-opacity=".45"/>
+    <path d="m1194 177 36 14v31c0 25-16 43-36 53-20-10-36-28-36-53v-31l36-14Z" fill="#5EEAD4" fill-opacity=".1" stroke="#5EEAD4" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m1176 224 12 12 24-27" stroke="#99F6E4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1361" y="150" width="142" height="143" rx="12" fill="#18263C" stroke="#A5B4FC" stroke-opacity=".8"/>
+    <path d="M1361 184H1503" stroke="#A5B4FC" stroke-opacity=".35"/>
+    <circle cx="1378" cy="167" r="3" fill="#A5B4FC"/>
+    <circle cx="1390" cy="167" r="3" fill="#A5B4FC"/>
+    <circle cx="1402" cy="167" r="3" fill="#A5B4FC"/>
+    <g stroke-width="3" stroke-linecap="round">
+      <path d="m1378 207 4 4 7-8m-11 27 4 4 7-8m-11 27 4 4 7-8" stroke="#5EEAD4"/>
+      <path d="M1402 207H1485M1402 230H1469M1402 253H1477" stroke="#A5B4FC" stroke-opacity=".7"/>
+    </g>
+    <g fill="#E2E8F0" font-size="18" font-weight="600" text-anchor="middle">
+      <text x="967" y="337">Exports</text>
+      <text x="1194" y="337">Validate</text>
+      <text x="1432" y="337">Reports</text>
+    </g>
+    <text x="1206" y="374" fill="#94A3B8" font-size="15" text-anchor="middle">Source systems stay unchanged.</text>
+  </g>
+</svg>

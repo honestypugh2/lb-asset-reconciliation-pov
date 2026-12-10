@@ -1,0 +1,8 @@
+# Synthetic overlay for tests. Fictional user ids only - never put customer data in tests/.
+users:
+  multi_device_exceptions:
+    - exempt1
+known_assignment_rules:
+  - {model_contains: "toughbook", s1_site_contains: "police", suggest: "pdowner", basis: "synthetic test rule"}
+  - {model_contains: "toughbook", s1_site_contains: "fire", suggest: "fireowner", basis: "synthetic test rule"}
+  - {login_equals: "cadshared", suggest: "fireowner", basis: "synthetic test rule"}

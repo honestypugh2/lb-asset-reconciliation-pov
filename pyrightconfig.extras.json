@@ -1,0 +1,11 @@
+{
+  "include": ["foundry", "scripts", "workflows", "tests"],
+  "exclude": ["data", "output", ".venv"],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "standard",
+  "extraPaths": ["src", "foundry", "scripts", "tests"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "reportMissingModuleSource": "none",
+  "reportMissingImports": "warning"
+}

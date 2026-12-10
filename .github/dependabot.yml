@@ -1,0 +1,14 @@
+version: 2
+# Version-update PRs are paused (one-time delivery: keep the locked set stable); security updates stay on.
+# Remove open-pull-requests-limit to resume the weekly schedules.
+updates:
+  - package-ecosystem: uv
+    directory: /
+    open-pull-requests-limit: 0
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    open-pull-requests-limit: 0
+    schedule:
+      interval: weekly

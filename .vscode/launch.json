@@ -1,0 +1,108 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Reconcile (all snapshots)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "lbrecon.cli",
+      "args": [
+        "--data",
+        "data/raw",
+        "--config",
+        "config/rules.yaml",
+        "--out",
+        "output"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Reconcile (12-week, compact)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "lbrecon.cli",
+      "args": [
+        "--data",
+        "data/raw",
+        "--config",
+        "config/rules.yaml",
+        "--out",
+        "output",
+        "--compact",
+        "--computers-only"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Foundry summary (aggregate counts only)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/foundry/summarize.py",
+      "args": [
+        "--manifest-dir",
+        "${input:runDir}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Foundry evaluation (known answers)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/foundry/evaluate.py",
+      "args": [
+        "--run-dir",
+        "${input:runDir}",
+        "--truth",
+        "data/truth/known_answers.csv"
+      ],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-q",
+        "tests"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Foundry triage (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/foundry/triage.py",
+      "args": [
+        "--run-dir",
+        "${input:runDir}",
+        "--max-rows",
+        "5"
+      ],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "runDir",
+      "type": "promptString",
+      "description": "Run folder, e.g. output/review"
+    }
+  ]
+}

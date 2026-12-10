@@ -1,0 +1,150 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "run: reproduce and verify reference workbook",
+      "type": "shell",
+      "command": "make reproduce RUN_ID=${input:runid}",
+      "problemMatcher": []
+    },
+    {
+      "label": "reuse: run example historical checks",
+      "type": "shell",
+      "command": "make checks-only RUN_ID=${input:runid}",
+      "problemMatcher": []
+    },
+    {
+      "label": "azure: azd up (provision all resources)",
+      "type": "shell",
+      "command": "azd up",
+      "problemMatcher": []
+    },
+    {
+      "label": "setup: uv sync",
+      "type": "shell",
+      "command": "bash scripts/setup_wsl2.sh",
+      "windows": {
+        "command": "uv sync --frozen --all-extras --group dev"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "data: stage ZIPs",
+      "type": "shell",
+      "command": "uv run python scripts/stage_zips.py ${input:zips}",
+      "problemMatcher": []
+    },
+    {
+      "label": "run: reconcile",
+      "type": "shell",
+      "command": "uv run lbrecon --data data/raw --config config/rules.yaml --out output --run-id ${input:runid}",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "test",
+      "type": "shell",
+      "command": "make test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "quality: fix formatting",
+      "type": "shell",
+      "command": "uv run ruff format . && uv run ruff check --fix .",
+      "problemMatcher": []
+    },
+    {
+      "label": "run: check rules file",
+      "type": "shell",
+      "command": "uv run lbrecon --check-config",
+      "problemMatcher": []
+    },
+    {
+      "label": "quality: make validate (lint, format, pyright strict, tests, scans)",
+      "type": "shell",
+      "command": "make validate",
+      "problemMatcher": []
+    },
+    {
+      "label": "azure: deploy Foundry without azd",
+      "type": "shell",
+      "command": "bash scripts/deploy_azure.sh ${input:sub} lbrecon-pov ${input:region}",
+      "problemMatcher": []
+    },
+    {
+      "label": "azure: check environment",
+      "type": "shell",
+      "command": "uv run python -m scripts.check_env",
+      "problemMatcher": []
+    },
+    {
+      "label": "foundry: summary",
+      "type": "shell",
+      "command": "uv run python foundry/summarize.py --manifest-dir output/${input:runid}",
+      "problemMatcher": []
+    },
+    {
+      "label": "eval: make golden set",
+      "type": "shell",
+      "command": "uv run python scripts/make_golden.py ${input:golden}",
+      "problemMatcher": []
+    },
+    {
+      "label": "foundry: evaluate",
+      "type": "shell",
+      "command": "uv run python foundry/evaluate.py --run-dir output/${input:runid} --truth data/truth/known_answers.csv",
+      "problemMatcher": []
+    },
+    {
+      "label": "foundry: triage",
+      "type": "shell",
+      "command": "uv run python foundry/triage.py --run-dir output/${input:runid} --max-rows 50",
+      "problemMatcher": []
+    },
+    {
+      "label": "workflow: review (demo)",
+      "type": "shell",
+      "command": "uv run python workflows/review_workflow.py --run-dir output/${input:runid} --max-rows 5",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "zips",
+      "type": "promptString",
+      "description": "Space-separated ZIP paths (e.g. ~/Downloads/11.9.26.zip ...)"
+    },
+    {
+      "id": "sub",
+      "type": "promptString",
+      "description": "Azure subscription id"
+    },
+    {
+      "id": "rg",
+      "type": "promptString",
+      "description": "Resource group",
+      "default": "rg-lbrecon-pov"
+    },
+    {
+      "id": "region",
+      "type": "promptString",
+      "description": "Region",
+      "default": "eastus2"
+    },
+    {
+      "id": "runid",
+      "type": "promptString",
+      "description": "Run id folder under output/",
+      "default": "review"
+    },
+    {
+      "id": "golden",
+      "type": "promptString",
+      "description": "Path to a private reviewed reference list (xlsx/csv)"
+    }
+  ]
+}

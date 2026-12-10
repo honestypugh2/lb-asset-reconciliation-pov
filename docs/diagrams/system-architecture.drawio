@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="system-architecture" name="System architecture">
+    <mxGraphModel adaptiveColors="auto" grid="1" gridSize="10" page="1" pageWidth="1000" pageHeight="850">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Historical asset validation: system architecture" style="text;html=1;fontSize=20;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="20" y="10" width="940" height="40" as="geometry"/></mxCell>
+        <mxCell id="source" value="ServiceNow ALM / CMDB + SentinelOne&#xa;Manual exports only; no live connectors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2f4f7;strokeColor=#b8c0cc;fontSize=16;" vertex="1" parent="1"><mxGeometry x="40" y="65" width="570" height="65" as="geometry"/></mxCell>
+        <mxCell id="local" value="Approved local device - private files and execution" style="swimlane;html=1;startSize=35;fillColor=#f7f8fa;strokeColor=#d5dae1;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="20" y="160" width="620" height="600" as="geometry"/></mxCell>
+        <mxCell id="inputs" value="CSV snapshots + rules&#xa;Private overlays" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f3eeff;strokeColor=#b9a6f0;fontSize=16;" vertex="1" parent="local"><mxGeometry x="20" y="65" width="220" height="75" as="geometry"/></mxCell>
+        <mxCell id="engine" value="Offline rules engine&#xa;Contracts / serial matching&#xa;Reports / spec gate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=16;" vertex="1" parent="local"><mxGeometry x="340" y="65" width="250" height="95" as="geometry"/></mxCell>
+        <mxCell id="outputs" value="Private run artifacts&#xa;Excel / CSV / manifest&#xa;Structured snapshot evidence" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f3eeff;strokeColor=#b9a6f0;fontSize=16;" vertex="1" parent="local"><mxGeometry x="340" y="215" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="companions" value="Offline review companions&#xa;Separate Excel / HTML" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=16;" vertex="1" parent="local"><mxGeometry x="20" y="225" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="advisory" value="Optional model client&#xa;Triage: tokenized rows&#xa;AI review: aggregates only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9db;strokeColor=#e9d58a;fontSize=16;" vertex="1" parent="local"><mxGeometry x="340" y="355" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="models" value="Local inference endpoints&#xa;Foundry Local / Ollama&#xa;Already running; verified locality" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2f4f7;strokeColor=#b8c0cc;fontSize=16;" vertex="1" parent="local"><mxGeometry x="20" y="355" width="220" height="90" as="geometry"/></mxCell>
+        <mxCell id="human" value="Comparison + human review&#xa;Approve / reject / edit&#xa;Private decision hand-off" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#66a36f;fontSize=16;" vertex="1" parent="local"><mxGeometry x="340" y="500" width="250" height="80" as="geometry"/></mxCell>
+        <mxCell id="cloud" value="Optional Azure - explicit authorization" style="swimlane;html=1;startSize=50;fillColor=#f7f8fa;strokeColor=#d5dae1;fontSize=16;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="700" y="160" width="280" height="600" as="geometry"/></mxCell>
+        <mxCell id="foundry" value="Foundry account + project&#xa;Approved model deployment&#xa;Entra / Foundry User" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=16;" vertex="1" parent="cloud"><mxGeometry x="20" y="350" width="240" height="100" as="geometry"/></mxCell>
+        <mxCell id="monitor" value="Application Insights&#xa;+ Log Analytics&#xa;Status-only telemetry OFF&#xa;Explicit opt-in in AI review" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2f4f7;strokeColor=#b8c0cc;fontSize=16;" vertex="1" parent="cloud"><mxGeometry x="20" y="130" width="240" height="110" as="geometry"/></mxCell>
+        <mxCell id="notice" value="No writes to source systems. AI never changes engine flags. Infrastructure approval is not data-transfer or inference approval." style="text;whiteSpace=wrap;html=1;fontSize=16;align=left;" vertex="1" parent="1"><mxGeometry x="20" y="775" width="960" height="55" as="geometry"/></mxCell>
+        <mxCell id="e1" value="Exported files" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;endArrow=block;" edge="1" parent="1" source="source" target="inputs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="local" source="inputs" target="engine"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="local" source="engine" target="outputs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="local" source="outputs" target="companions"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="Explicit execution" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;dashed=1;endArrow=block;" edge="1" parent="local" source="outputs" target="advisory"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="Local prompt / reply" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;startArrow=block;endArrow=block;" edge="1" parent="local" source="advisory" target="models"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="Approved prompt / reply" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;dashed=1;startArrow=block;endArrow=block;" edge="1" parent="1" source="advisory" target="foundry"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="Advisory output only" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;endArrow=block;" edge="1" parent="local" source="advisory" target="human"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="AI review: opt-in status" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=14;dashed=1;endArrow=block;" edge="1" parent="1" source="advisory" target="monitor"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

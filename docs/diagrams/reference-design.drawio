@@ -1,0 +1,827 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="overview" name="01 Five-lane reference architecture">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageWidth="1200" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01 Five-lane reference architecture" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="1180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="Approved exports" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="Secure workspace" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#dff4f8;strokeColor=#0891b2;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="Microsoft Foundry" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" value="People and process" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-4" value="Scale path - future" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="alm" value="ALM hardware assets&#10;CSV per snapshot&#10;Implemented input" tooltip="src/lbrecon/io.py and contracts.py read exported asset records only. No live ServiceNow connection. Original exports remain private and unchanged." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmdb" value="CMDB computer CIs&#10;CSV per snapshot&#10;Implemented input" tooltip="src/lbrecon/reports.py joins normalized serials. Latest matching ALM/CMDB pairs compare name, assigned user, status and substatus; all-equal records are omitted. Source-only records have separate sheets." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="SentinelOne discovery&#10;Recorded login evidence&#10;Implemented input" tooltip="src/lbrecon/io.py reads discovery exports. Presence and Last Active are observations, not proof of current usage or ownership. There is no live SentinelOne connector." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="390" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Approved exceptions&#10;Private rule overlay&#10;Implemented capability" tooltip="src/lbrecon/config.py validates effective versioned rules. Customer-specific people and exceptions belong only in git-ignored rules.local.yaml. Rules never authorize source updates." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="520" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="truth" value="Reviewed answer sample&#10;Optional evaluation input&#10;Not supplied by repo" tooltip="A separately reviewed private sample is required for ownership precision. No verified assignment list or customer answer key is bundled or assumed. Review outcomes require independent verification before becoming truth." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" value="Ingest and normalize&#10;Contracts and serials&#10;Implemented" tooltip="src/lbrecon/contracts.py, io.py and normalize.py validate source schemas and matching keys. The deterministic core remains network-free. Source values are preserved in evidence." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="130" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="Deterministic rules&#10;Independent field checks&#10;Implemented" tooltip="src/lbrecon/reports.py owns flags. Status and Substatus are independent; discovery basis and undiscovered routing are explicit configuration. Latest mismatches omit resolved history. AI never changes a flag." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="260" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" value="Reports 1, 2 and 3&#10;Supporting suggestions&#10;Implemented" tooltip="src/lbrecon/spec.py enforces the fixed report contracts before writer.py writes private Excel and CSV artifacts. Report 4 suggestions and review companions are not applied updates." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="390" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dq" value="Data-quality checks&#10;Duplicates and gaps&#10;Implemented" tooltip="src/lbrecon/reports.py emits quality and source-only relationship evidence. Device-class tagging is not uniform exclusion; scope and retained exceptions must be reviewed." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="520" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="manifest" value="Run manifest and audit&#10;Hashes and evidence&#10;Implemented" tooltip="src/lbrecon/models.py, evidence.py and writer.py preserve input/rule provenance, counts and snapshot evidence. These private artifacts support reproduction, not ownership certification." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="650" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="Model router&#10;Optional backend design&#10;Not an orchestrator" tooltip="A compatible approved model-router deployment is a possible backend, not an implemented routing service. foundry/ai_review.py is the separate implemented aggregate-review path. No catalog availability, deployment or run is asserted." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="130" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="Decision model triage&#10;Optional cloud adapters&#10;Local guards required" tooltip="foundry/triage.py and agent_hybrid.py are distinct optional paths. Versioned tool-free Agent Service batches are not direct Chat Completions calls. Only approved pseudonymized evidence may cross the cloud boundary." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluation" value="Agent evaluations&#10;Local / Foundry / fallback / both&#10;Reviewed truth + upload approval" tooltip="foundry/evaluate_agent.py scores saved policy-agent decisions with local or managed deterministic exact-match graders. No new agent/inference. Adapter tested; live managed completion requires run evidence." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="350" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="analyst" value="Code Interpreter source example&#10;NOT the existing policy agent&#10;Not run / separate approval" tooltip="foundry/analyst_agent.py is retained tested example code, not a component used in the historical hybrid. Do not infer deployment from source presence." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="460" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="Foundry Local / Ollama&#10;Alternative local path&#10;Existing service needed" tooltip="foundry/llm.py supports an already-running compatible local endpoint. The Foundry lane here groups AI choices, not physical hosting: local inference stays on the approved device. A provider label alone does not establish locality." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="570" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor" value="Tracing and monitoring&#10;Agent metadata spans&#10;Path-specific behavior" tooltip="foundry/hybrid_telemetry.py emits controlled metadata spans for the Agent Service path. The engine is network-free; direct triage initializes no native tracing. Ingestion is not verification of the native agent/model trace tree." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="680" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="Asset Management review&#10;Approve / reject / edit&#10;Implemented local flow" tooltip="workflows/review_workflow.py supports local request/resume decisions over validated suggestions. People verify evidence, including technician and lifecycle context. No automatic exception resolution or source update." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="270" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="handoff" value="ServiceNow admin hand-off&#10;Private decision records&#10;Manual outside this tool" tooltip="The local workflow writes private hand-off files, not ServiceNow tickets. Any ticket, approval or authorized correction is performed independently through approved organizational processes." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="420" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="readout" value="Readout and next decision&#10;Baseline and effort review&#10;Human decision gate" tooltip="Review baseline findings, departmental/self-certification outcomes and actual reviewer effort. Decide whether recurring tooling is justified. No accuracy, effort saving or customer acceptance is inferred from generated reports." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="570" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="delta" value="Scheduled delta runs&#10;New / changed records&#10;Future design only" tooltip="No scheduler, source connector or incremental extraction is implemented here. Adoption needs approved change-detection semantics, retained history, source snapshots, orchestration, tests and authorization; filtering a CSV alone does not establish equivalent results." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="205" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fabric" value="Fabric IQ ontology&#10;Device / person / CI&#10;Future design only" tooltip="A possible governed semantic asset model over OneLake. No Fabric items, ontology, ingestion, permissions or integration are implemented or provisioned by this repository." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="350" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="documents" value="Content Understanding&#10;Financial golden record&#10;Separate future scope" tooltip="A possible document-to-field proposal flow with confidence and grounding. There is no analyzer, document ingestion or asset update implementation here. Extracted values would still require human verification." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="495" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="teams" value="Copilot Studio front end&#10;Teams reviewer surface&#10;Future design only" tooltip="A possible authenticated review experience over approved results. No bot, Teams integration, cloud approval workflow, license entitlement or automatic ticket creation is implemented or asserted." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="640" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" edge="1" source="alm" target="ingest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="170" />
+              <mxPoint x="240" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" edge="1" source="cmdb" target="ingest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="300" />
+              <mxPoint x="240" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" edge="1" source="s1" target="ingest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="430" />
+              <mxPoint x="240" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" edge="1" source="notes" target="rules" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="560" />
+              <mxPoint x="240" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" edge="1" source="ingest" target="rules" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" edge="1" source="rules" target="reports" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" edge="1" source="ingest" target="dq" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="170" />
+              <mxPoint x="475" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" edge="1" source="reports" target="manifest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="430" />
+              <mxPoint x="475" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" edge="1" source="reports" target="router" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" edge="1" source="reports" target="decision" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" edge="1" source="reports" target="local" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" edge="1" source="truth" target="evaluation" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="690" />
+              <mxPoint x="240" y="110" />
+              <mxPoint x="480" y="110" />
+              <mxPoint x="480" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" edge="1" source="reports" target="evaluation" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13" edge="1" source="decision" target="evaluation" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-14" edge="1" source="reports" target="analyst" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-15" edge="1" source="decision" target="monitor" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="280" />
+              <mxPoint x="715" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" edge="1" source="reports" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="110" />
+              <mxPoint x="720" y="110" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17" edge="1" source="decision" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-18" edge="1" source="local" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="610" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-19" edge="1" source="review" target="handoff" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-20" edge="1" source="review" target="truth" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="310" />
+              <mxPoint x="720" y="785" />
+              <mxPoint x="240" y="785" />
+              <mxPoint x="240" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-21" edge="1" source="router" target="readout" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="170" />
+              <mxPoint x="720" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-22" edge="1" source="evaluation" target="readout" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="390" />
+              <mxPoint x="720" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-23" edge="1" source="analyst" target="readout" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="500" />
+              <mxPoint x="720" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-24" edge="1" source="handoff" target="readout" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-25" edge="1" source="readout" target="delta" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-26" edge="1" source="readout" target="fabric" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-27" edge="1" source="readout" target="documents" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-28" edge="1" source="readout" target="teams" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-29" edge="1" source="delta" target="ingest" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="245" />
+              <mxPoint x="960" y="785" />
+              <mxPoint x="480" y="785" />
+              <mxPoint x="480" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Solid = core export flow. Dashed = optional, conditional or future. No source-system writes." tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="803" width="1180" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="historical" name="02 One-time historical run">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageWidth="1200" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02 One-time historical run" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="1180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="Approved exports" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="Secure workspace" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#dff4f8;strokeColor=#0891b2;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="Microsoft Foundry" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" value="People and process" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-4" value="Scale path - future" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="alm" value="ALM hardware assets&#10;CSV per snapshot&#10;Implemented input" tooltip="src/lbrecon/io.py and contracts.py read exported asset records only. No live ServiceNow connection. Original exports remain private and unchanged." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="130" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmdb" value="CMDB computer CIs&#10;CSV per snapshot&#10;Implemented input" tooltip="src/lbrecon/reports.py joins normalized serials. Latest matching ALM/CMDB pairs compare name, assigned user, status and substatus; all-equal records are omitted. Source-only records have separate sheets." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="SentinelOne discovery&#10;Recorded login evidence&#10;Implemented input" tooltip="src/lbrecon/io.py reads discovery exports. Presence and Last Active are observations, not proof of current usage or ownership. There is no live SentinelOne connector." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="390" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="Approved exceptions&#10;Private rule overlay&#10;Implemented capability" tooltip="src/lbrecon/config.py validates effective versioned rules. Customer-specific people and exceptions belong only in git-ignored rules.local.yaml. Rules never authorize source updates." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="520" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" value="Ingest and normalize&#10;Contracts and serials&#10;Implemented" tooltip="src/lbrecon/contracts.py, io.py and normalize.py validate source schemas and matching keys. The deterministic core remains network-free. Source values are preserved in evidence." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="130" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="Deterministic rules&#10;Independent field checks&#10;Implemented" tooltip="src/lbrecon/reports.py owns flags. Status and Substatus are independent; discovery basis and undiscovered routing are explicit configuration. Latest mismatches omit resolved history. AI never changes a flag." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="260" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" value="Reports 1, 2 and 3&#10;Supporting suggestions&#10;Implemented" tooltip="src/lbrecon/spec.py enforces the fixed report contracts before writer.py writes private Excel and CSV artifacts. Report 4 suggestions and review companions are not applied updates." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="390" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dq" value="Data-quality checks&#10;Duplicates and gaps&#10;Implemented" tooltip="src/lbrecon/reports.py emits quality and source-only relationship evidence. Device-class tagging is not uniform exclusion; scope and retained exceptions must be reviewed." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="520" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="manifest" value="Run manifest and audit&#10;Hashes and evidence&#10;Implemented" tooltip="src/lbrecon/models.py, evidence.py and writer.py preserve input/rule provenance, counts and snapshot evidence. These private artifacts support reproduction, not ownership certification." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="650" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" edge="1" source="alm" target="ingest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="170" />
+              <mxPoint x="240" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" edge="1" source="cmdb" target="ingest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="300" />
+              <mxPoint x="240" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" edge="1" source="s1" target="ingest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="430" />
+              <mxPoint x="240" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" edge="1" source="notes" target="rules" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="560" />
+              <mxPoint x="240" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" edge="1" source="ingest" target="rules" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" edge="1" source="rules" target="reports" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" edge="1" source="ingest" target="dq" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="170" />
+              <mxPoint x="475" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" edge="1" source="reports" target="manifest" parent="1" style="endArrow=block;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="430" />
+              <mxPoint x="475" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Historical exports -&gt; contracts -&gt; deterministic flags -&gt; fixed reports and provenance." tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="803" width="1180" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="assist" name="03 Foundry assist">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageWidth="1200" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="03 Foundry assist" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="1180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="Approved exports" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="Secure workspace" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#dff4f8;strokeColor=#0891b2;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="Microsoft Foundry" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" value="People and process" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-4" value="Scale path - future" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" value="Reports 1, 2 and 3&#10;Supporting suggestions&#10;Implemented" tooltip="src/lbrecon/spec.py enforces the fixed report contracts before writer.py writes private Excel and CSV artifacts. Report 4 suggestions and review companions are not applied updates." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="390" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="Decision model triage&#10;Optional cloud adapters&#10;Local guards required" tooltip="foundry/triage.py and agent_hybrid.py are distinct optional paths. Versioned tool-free Agent Service batches are not direct Chat Completions calls. Only approved pseudonymized evidence may cross the cloud boundary." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="Foundry Local / Ollama&#10;Alternative local path&#10;Existing service needed" tooltip="foundry/llm.py supports an already-running compatible local endpoint. The Foundry lane here groups AI choices, not physical hosting: local inference stays on the approved device. A provider label alone does not establish locality." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="570" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="Model router&#10;Optional backend design&#10;Not an orchestrator" tooltip="A compatible approved model-router deployment is a possible backend, not an implemented routing service. foundry/ai_review.py is the separate implemented aggregate-review path. No catalog availability, deployment or run is asserted." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="130" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor" value="Tracing and monitoring&#10;Agent metadata spans&#10;Path-specific behavior" tooltip="foundry/hybrid_telemetry.py emits controlled metadata spans for the Agent Service path. The engine is network-free; direct triage initializes no native tracing. Ingestion is not verification of the native agent/model trace tree." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="680" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="Asset Management review&#10;Approve / reject / edit&#10;Implemented local flow" tooltip="workflows/review_workflow.py supports local request/resume decisions over validated suggestions. People verify evidence, including technician and lifecycle context. No automatic exception resolution or source update." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="270" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" edge="1" source="reports" target="router" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" edge="1" source="reports" target="decision" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" edge="1" source="reports" target="local" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-15" edge="1" source="decision" target="monitor" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="280" />
+              <mxPoint x="715" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" edge="1" source="reports" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="110" />
+              <mxPoint x="720" y="110" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17" edge="1" source="decision" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-18" edge="1" source="local" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="610" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Optional branches: approved cloud or verified-local inference; aggregate summary is separate." tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="803" width="1180" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="handoff" name="04 Human review and hand-off">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageWidth="1200" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="04 Human review and hand-off" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="1180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="Approved exports" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="Secure workspace" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#dff4f8;strokeColor=#0891b2;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="Microsoft Foundry" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" value="People and process" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-4" value="Scale path - future" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" value="Reports 1, 2 and 3&#10;Supporting suggestions&#10;Implemented" tooltip="src/lbrecon/spec.py enforces the fixed report contracts before writer.py writes private Excel and CSV artifacts. Report 4 suggestions and review companions are not applied updates." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="390" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="Decision model triage&#10;Optional cloud adapters&#10;Local guards required" tooltip="foundry/triage.py and agent_hybrid.py are distinct optional paths. Versioned tool-free Agent Service batches are not direct Chat Completions calls. Only approved pseudonymized evidence may cross the cloud boundary." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="Asset Management review&#10;Approve / reject / edit&#10;Implemented local flow" tooltip="workflows/review_workflow.py supports local request/resume decisions over validated suggestions. People verify evidence, including technician and lifecycle context. No automatic exception resolution or source update." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="270" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="handoff" value="ServiceNow admin hand-off&#10;Private decision records&#10;Manual outside this tool" tooltip="The local workflow writes private hand-off files, not ServiceNow tickets. Any ticket, approval or authorized correction is performed independently through approved organizational processes." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="420" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="truth" value="Reviewed answer sample&#10;Optional evaluation input&#10;Not supplied by repo" tooltip="A separately reviewed private sample is required for ownership precision. No verified assignment list or customer answer key is bundled or assumed. Review outcomes require independent verification before becoming truth." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" edge="1" source="reports" target="decision" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" edge="1" source="reports" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="110" />
+              <mxPoint x="720" y="110" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17" edge="1" source="decision" target="review" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="720" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-19" edge="1" source="review" target="handoff" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-20" edge="1" source="review" target="truth" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="310" />
+              <mxPoint x="720" y="785" />
+              <mxPoint x="240" y="785" />
+              <mxPoint x="240" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Human dispositions -&gt; private hand-off; tickets and corrections are manual external actions." tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="803" width="1180" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="measure" name="05 Measure and improve">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageWidth="1200" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="05 Measure and improve" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="1180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="Approved exports" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="Secure workspace" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#dff4f8;strokeColor=#0891b2;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="Microsoft Foundry" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" value="People and process" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-4" value="Scale path - future" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" value="Reports 1, 2 and 3&#10;Supporting suggestions&#10;Implemented" tooltip="src/lbrecon/spec.py enforces the fixed report contracts before writer.py writes private Excel and CSV artifacts. Report 4 suggestions and review companions are not applied updates." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="390" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="Decision model triage&#10;Optional cloud adapters&#10;Local guards required" tooltip="foundry/triage.py and agent_hybrid.py are distinct optional paths. Versioned tool-free Agent Service batches are not direct Chat Completions calls. Only approved pseudonymized evidence may cross the cloud boundary." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="truth" value="Reviewed answer sample&#10;Optional evaluation input&#10;Not supplied by repo" tooltip="A separately reviewed private sample is required for ownership precision. No verified assignment list or customer answer key is bundled or assumed. Review outcomes require independent verification before becoming truth." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluation" value="Agent evaluations&#10;Local / Foundry / fallback / both&#10;Reviewed truth + upload approval" tooltip="foundry/evaluate_agent.py scores saved policy-agent decisions with local or managed deterministic exact-match graders. No new agent/inference. Adapter tested; live managed completion requires run evidence." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="500" y="350" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="readout" value="Readout and next decision&#10;Baseline and effort review&#10;Human decision gate" tooltip="Review baseline findings, departmental/self-certification outcomes and actual reviewer effort. Decide whether recurring tooling is justified. No accuracy, effort saving or customer acceptance is inferred from generated reports." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="570" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" edge="1" source="reports" target="decision" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" edge="1" source="truth" target="evaluation" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="690" />
+              <mxPoint x="240" y="110" />
+              <mxPoint x="480" y="110" />
+              <mxPoint x="480" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" edge="1" source="reports" target="evaluation" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="430" />
+              <mxPoint x="480" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13" edge="1" source="decision" target="evaluation" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-22" edge="1" source="evaluation" target="readout" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="390" />
+              <mxPoint x="720" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Conditional evaluation: reviewed answers required for precision; agreement is not accuracy." tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="803" width="1180" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="scale" name="06 Adopt and scale">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageWidth="1200" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="06 Adopt and scale" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="1180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="Approved exports" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="Secure workspace" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#dff4f8;strokeColor=#0891b2;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="Microsoft Foundry" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#eee8fb;strokeColor=#7c3aed;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-3" value="People and process" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#fff1dc;strokeColor=#b45309;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-4" value="Scale path - future" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="65" width="220" height="735" as="geometry" />
+        </mxCell>
+        <mxCell id="readout" value="Readout and next decision&#10;Baseline and effort review&#10;Human decision gate" tooltip="Review baseline findings, departmental/self-certification outcomes and actual reviewer effort. Decide whether recurring tooling is justified. No accuracy, effort saving or customer acceptance is inferred from generated reports." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="740" y="570" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="delta" value="Scheduled delta runs&#10;New / changed records&#10;Future design only" tooltip="No scheduler, source connector or incremental extraction is implemented here. Adoption needs approved change-detection semantics, retained history, source snapshots, orchestration, tests and authorization; filtering a CSV alone does not establish equivalent results." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="205" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" value="Ingest and normalize&#10;Contracts and serials&#10;Implemented" tooltip="src/lbrecon/contracts.py, io.py and normalize.py validate source schemas and matching keys. The deterministic core remains network-free. Source values are preserved in evidence." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#0891b2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="130" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="teams" value="Copilot Studio front end&#10;Teams reviewer surface&#10;Future design only" tooltip="A possible authenticated review experience over approved results. No bot, Teams integration, cloud approval workflow, license entitlement or automatic ticket creation is implemented or asserted." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="640" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fabric" value="Fabric IQ ontology&#10;Device / person / CI&#10;Future design only" tooltip="A possible governed semantic asset model over OneLake. No Fabric items, ontology, ingestion, permissions or integration are implemented or provisioned by this repository." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="350" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="documents" value="Content Understanding&#10;Financial golden record&#10;Separate future scope" tooltip="A possible document-to-field proposal flow with confidence and grounding. There is no analyzer, document ingestion or asset update implementation here. Extracted values would still require human verification." style="rounded=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="980" y="495" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-25" edge="1" source="readout" target="delta" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-26" edge="1" source="readout" target="fabric" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-27" edge="1" source="readout" target="documents" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-28" edge="1" source="readout" target="teams" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="610" />
+              <mxPoint x="960" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-29" edge="1" source="delta" target="ingest" parent="1" style="endArrow=block;rounded=1;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="245" />
+              <mxPoint x="960" y="785" />
+              <mxPoint x="480" y="785" />
+              <mxPoint x="480" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Future alternatives after a human investment decision; not implemented or deployed." tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="803" width="1180" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="patterns" name="07 Patterns and alternatives">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageWidth="1200" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="07 Patterns and alternatives - implementation status, not product ratings" tooltip="" style="rounded=1;whiteSpace=wrap;fillColor=#f1f5f9;strokeColor=#f1f5f9;selectable=0;verticalAlign=top;spacingTop=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="5" width="1180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="R" value="R. Rules decide, AI assists,&#10;people approve&#10;Baseline plus optional AI" tooltip="The deterministic engine owns flags. Optional AI may summarize or suggest under local guards. Humans verify. No reviewed answer set, measured accuracy, model-router deployment or automatic source update is assumed." style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="85" width="1160" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="A" value="A. Local and offline&#10;Implemented adapter" tooltip="Foundry Local or Ollama needs an existing compatible service on an approved device. Verify endpoint locality. Offline inference is optional; the core requires no model." style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="20" y="245" width="360" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="B" value="B. Review with approval&#10;Local workflow implemented" tooltip="Local request/resume and private decision/hand-off CSVs are implemented. A managed approval service, reviewer web app and ServiceNow ticket integration are future work." style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="420" y="245" width="360" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="C" value="C. Code Interpreter example&#10;Not deployed / not used" tooltip="Retained tested source example only. The existing policy agent is the primary Foundry hybrid, not this example. Separate explicit execution/upload approval required." style="rounded=1;whiteSpace=wrap;fillColor=#e7effe;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="820" y="245" width="360" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="D" value="D. Copilot Studio front end&#10;Future design only" tooltip="A possible Teams reviewer experience. Requires identity, authorization, result access, integration, licensing review and explicit implementation/deployment approval." style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="20" y="440" width="360" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="E" value="E. Scheduled delta runs&#10;Future design only" tooltip="Requires source change detection, full-history/context semantics and tests as well as a scheduler. There is no implemented recurring or incremental extraction pipeline." style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="420" y="440" width="360" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="F" value="F. Fabric IQ asset ontology&#10;Future design only" tooltip="A possible governed device/person/CI/department model. No Fabric/OneLake integration, landing data, ontology or deployment is included." style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="820" y="440" width="360" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="G" value="G. Financial golden record&#10;Separate future scope" tooltip="Content Understanding could propose document-derived financial fields with grounding and confidence. No analyzer, document processing or write-back code is included." style="rounded=1;whiteSpace=wrap;fillColor=#e0f4e9;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="20" y="635" width="360" height="165" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
