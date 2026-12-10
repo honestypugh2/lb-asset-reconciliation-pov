@@ -81,6 +81,66 @@ def test_source_map_links_nested_readouts_and_embeds_exact_code(presentation_run
     assert readout.read_text().count("<!-- source-results-map -->") == 1
 
 
+def test_combined_readout_retains_architecture_shell_and_internalizes_html_links(
+    tmp_path: Path,
+) -> None:
+    from scripts.combine_readouts import build_combined
+
+    templates = tmp_path / "templates"
+    templates.mkdir()
+    architecture = templates / "architecture.html"
+    original_script = '<script>const link = `<a href="${source.url}">Source</a>`;</script>'
+    architecture.write_text(
+        "<html><head><title>Original</title><style>:root{--acc:blue}</style></head>"
+        '<body><nav id="nav"></nav><a href="../csv/results.csv">CSV</a>'
+        '<div class="stage" id="stage">'
+        '<section class="view" id="v-mission">Original architecture</section>'
+        '</div><aside id="insp"></aside><section id="final-verification-update">'
+        '<a href="foundry.html">Guide</a></section>' + original_script + "</body></html>"
+    )
+    results = tmp_path / "results.html"
+    data = {"reports": {"1_User_Assignment": 1}, "status_note": "Synthetic status"}
+    variables = {"REPORTS": [], "FLAGS": {}, "SHEETS": {}, "EXAMPLES": []}
+    results.write_text(
+        '<script id="run-data" type="application/json">'
+        + json.dumps(data)
+        + "</script>"
+        + "".join(f"var {key}={json.dumps(value)};\n" for key, value in variables.items())
+    )
+    guide = tmp_path / "foundry.html"
+    guide.write_text(
+        "".join(
+            f'<section id="{key}"><h2>{key}</h2><p>Verified &amp; bounded</p>'
+            '<a href="#prompt">Prompt</a></section>'
+            for key in ("evidence", "interpretation", "flow", "guide", "prompt", "schema", "next")
+        )
+    )
+    sources = tmp_path / "map.html"
+    sources.write_text(
+        "<html><body><h2>Readouts</h2><ul><li>Old pages</li></ul>"
+        "<h2>Code</h2><pre>&lt;script&gt;plain source&lt;/script&gt;"
+        "reference design and actual capability status</pre></body></html>"
+    )
+    output = tmp_path / "complete.html"
+    inputs = {path: path.read_bytes() for path in (architecture, results, guide, sources)}
+    build_combined(architecture, results, guide, sources, output)
+    content = output.read_text()
+    assert ":root{--acc:blue}" in content and "Original architecture" in content
+    assert original_script in content
+    assert 'id="v-foundry"' in content and 'id="v-results"' in content
+    assert 'id="foundry-prompt"' in content and 'href="#foundry-prompt"' in content
+    assert 'href="#v-foundry"' in content and 'href="foundry.html"' not in content
+    assert "&lt;script&gt;plain source&lt;/script&gt;" in content
+    assert "reference design and actual capability status" in content
+    assert "Old pages" not in content and "<iframe" not in content
+    assert 'href="csv/results.csv"' in content
+    assert "LBRECON_ALM_FILE=assets*.csv" in content
+    assert all(path.read_bytes() == value for path, value in inputs.items())
+    assert output.with_suffix(".provenance.json").is_file()
+    with pytest.raises(FileExistsError, match="not overwritten"):
+        build_combined(architecture, results, guide, sources, output)
+
+
 @pytest.mark.parametrize("report", ["2_Status", "4_Proposed_Assignments"])
 def test_metrics_reject_report_tampering(presentation_run: Path, report: str) -> None:
     path = presentation_run / f"csv/{report}.csv"

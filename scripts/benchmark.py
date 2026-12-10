@@ -10,11 +10,12 @@ import tracemalloc
 from collections.abc import Callable
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from lbrecon.checks import load_checks, run_checks
 from lbrecon.cli import main as reconcile
 from lbrecon.config import load_rules
-from lbrecon.io import load_all
+from lbrecon.io import InputFiles, load_all
 from lbrecon.reports import prepare, report_mismatch, report_status, report_user_assignment
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +55,18 @@ def main() -> int:
     args = parser.parse_args()
     if args.rows < 1 or not 1 <= args.snapshots <= 28:
         parser.error("rows must be positive; snapshots must be between 1 and 28.")
-    with TemporaryDirectory(prefix="synthetic-benchmark-") as temp:
+    inputs = InputFiles()
+    with (
+        TemporaryDirectory(prefix="synthetic-benchmark-") as temp,
+        patch.dict(
+            "os.environ",
+            {
+                "LBRECON_ALM_FILE": inputs.alm,
+                "LBRECON_CMDB_FILE": inputs.cmdb,
+                "LBRECON_DISCOVERY_FILE": inputs.s1,
+            },
+        ),
+    ):
         root = Path(temp)
         data = root / "raw"
         for i in range(args.snapshots):

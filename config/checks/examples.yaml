@@ -2,7 +2,7 @@
 # Run:  make checks          (adds X_ sheets to the normal run)
 #       make checks-only     (a separate workbook with only these checks)
 # Each check is validated before any data is read (src/lbrecon/checks.py). Values compare trimmed and
-# case-insensitively. Sources: alm (alm_asset), cmdb (cmdb_ci), s1 (S1_last_logged).
+# case-insensitively. Sources: alm (assets), cmdb (configuration items), s1 (discovery).
 version: "1.0"
 checks:
   - id: computer_name_vs_ci_name

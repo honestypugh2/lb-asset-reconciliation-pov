@@ -13,6 +13,16 @@ RULES_PATH = ROOT / "config" / "rules.yaml"
 TEST_OVERLAY = Path(__file__).resolve().parent / "fixtures" / "rules.test.yaml"
 
 
+@pytest.fixture(autouse=True)
+def isolate_input_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name, value in {
+        "LBRECON_ALM_FILE": "assets*.csv",
+        "LBRECON_CMDB_FILE": "configuration_items*.csv",
+        "LBRECON_DISCOVERY_FILE": "discovery*.csv",
+    }.items():
+        monkeypatch.setenv(name, value)
+
+
 @pytest.fixture
 def rules() -> RulesConfig:
     return load_rules(RULES_PATH, TEST_OVERLAY)

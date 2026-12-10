@@ -46,7 +46,7 @@ def _optional_date(v: str, fmt: str, what: str) -> str:
 
 
 class AlmAssetRow(_Row):
-    """``alm_asset*.csv`` (ServiceNow hardware asset)."""
+    """Hardware-asset export columns, independent of its configured filename."""
 
     serial_number: str = Field(alias="serial_number")
     ci_name: str = Field(alias="ci.name")
@@ -73,7 +73,7 @@ class AlmAssetRow(_Row):
 
 
 class CmdbCiRow(_Row):
-    """``cmdb_ci*.csv`` (ServiceNow configuration item)."""
+    """Configuration-item export columns, independent of its configured filename."""
 
     serial_number: str = Field(alias="serial_number")
     assigned_to: str = Field(alias="assigned_to")
@@ -88,7 +88,7 @@ class CmdbCiRow(_Row):
 
 
 class S1LastLoggedRow(_Row):
-    """``S1_last_logged*.csv`` (SentinelOne discovery). A blank serial is reported in ``DQ_S1_Blank_Serial``."""
+    """Discovery export columns. A blank serial is reported in ``DQ_S1_Blank_Serial``."""
 
     name: str = Field(alias="Name")
     last_active: str = Field(alias="Last Active")

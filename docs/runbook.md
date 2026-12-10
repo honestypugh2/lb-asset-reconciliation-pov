@@ -5,6 +5,9 @@
 2. Place approved exports in one ISO-date folder per snapshot under `data/raw/`,
    following the [input contract](../data/raw/README.md). ZIP exports can be staged
    with `make stage ZIPS="path/to/exports.zip"`.
+   Set your source filenames or globs in ignored `.env` using
+   `LBRECON_ALM_FILE`, `LBRECON_CMDB_FILE`, and `LBRECON_DISCOVERY_FILE`.
+   Use `--env-file /private/path/inputs.env` for a different file.
 3. Review [default rules](./rules.md). Supply a private overlay only when needed.
 4. Validate configuration and run:
 
@@ -111,6 +114,35 @@ uv run python -m lbrecon.review_edition output/review --explanation-only
 
 This writes `Asset_Reconciliation_<run-id>_Explained.html`. It is offline and
 script-free; counts come from the selected run rather than a historical template.
+
+## One customer presentation
+
+When consolidating existing approved private readouts, use the architecture HTML
+as the **layout template**, not a new presentation theme:
+
+```bash
+uv run python -m scripts.link_readouts --run-dir output/review
+uv run python -m scripts.combine_readouts \
+  --architecture output/review/templates/architecture.html \
+  --results output/review/templates/results.html \
+  --walkthrough output/review/foundry.html \
+  --source-map output/review/Source_Results_Map.html \
+  --out output/review/Asset_Reconciliation_Complete.html
+```
+
+The combiner expects the generated interactive architecture shell and structured
+results template, not arbitrary HTML. It retains the architecture CSS, navigation,
+inspector, diagrams and controls, adding results, workbook/flag guides, examples,
+the complete Foundry walkthrough, evaluation boundaries, verification and embedded
+source snapshots as sections of **one** document. Existing outputs are not overwritten.
+Source snapshots describe the code at packaging time; original run hashes remain
+the evidence for execution. Combining does not invoke models or evaluate accuracy.
+
+Distribute only the combined HTML plus referenced CSV/XLSX/JSON evidence. Exclude
+superseded HTMLs and private service checkpoints/manifests from the customer ZIP.
+Keep earlier templates in ignored local archival storage, not project documentation.
+The HTML's presentation assets are embedded; report downloads require the extracted
+package, and public repository links require internet.
 
 For authorized infrastructure provisioning, see [operations](./operations.md).
 Use `RUN_ID=synthetic` for later live provider tests without private customer exports.

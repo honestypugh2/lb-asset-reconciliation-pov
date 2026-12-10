@@ -57,6 +57,8 @@ def write_snapshot_folder(
     """Write CSVs the way the customer exports them (ServiceNow cp1252, SentinelOne UTF-8 with BOM)."""
     d = root / label
     d.mkdir(parents=True)
-    frame(ALM_COLS, a).to_csv(d / f"alm_asset_{label}.csv", index=False, encoding="cp1252")
-    frame(CMDB_COLS, c).to_csv(d / f"cmdb_ci_{label}.csv", index=False, encoding="cp1252")
-    frame(S1_COLS, s).to_csv(d / f"S1_last_logged_{label}.csv", index=False, encoding="utf-8-sig")
+    frame(ALM_COLS, a).to_csv(d / f"assets_{label}.csv", index=False, encoding="cp1252")
+    frame(CMDB_COLS, c).to_csv(
+        d / f"configuration_items_{label}.csv", index=False, encoding="cp1252"
+    )
+    frame(S1_COLS, s).to_csv(d / f"discovery_{label}.csv", index=False, encoding="utf-8-sig")

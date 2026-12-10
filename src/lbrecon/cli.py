@@ -29,7 +29,7 @@ from . import __version__
 from .checks import CheckError, CheckPack, load_checks, run_checks
 from .config import RulesConfig, load_rules_with_sources, rules_fingerprint
 from .evidence import build_records, write_evidence
-from .io import InputError, Snapshot, load_all
+from .io import InputError, InputFiles, Snapshot, load_all
 from .models import RulesSource, RunManifest
 from .reports import (
     compact,
@@ -54,6 +54,11 @@ def _parser() -> argparse.ArgumentParser:
         default=Path("data/raw"),
         type=Path,
         help="folder with one sub-folder per snapshot",
+    )
+    ap.add_argument(
+        "--env-file",
+        type=Path,
+        help="input filename settings (default: .env in the working directory; process variables take precedence)",
     )
     ap.add_argument(
         "--config",
@@ -126,7 +131,7 @@ def run(
     run_id = a.run_id or started.strftime("%Y%m%dT%H%M%SZ")
     packs = packs or []
 
-    snaps = load_all(a.data)
+    snaps = load_all(a.data, InputFiles.from_env(a.env_file))
     log.info("Loaded %d snapshots: %s", len(snaps), ", ".join(s.label for s in snaps))
     check_sheets, check_summary = run_checks(
         [p for _, p in packs],

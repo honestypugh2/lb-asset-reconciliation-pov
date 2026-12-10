@@ -11,6 +11,7 @@ dependencies = [
     "openpyxl>=3.1.5,<4",
     "pyyaml>=6.0.2,<7",
     "pydantic>=2.14.4,<3",
+    "python-dotenv>=1.0.1,<2",
 ]
 
 [project.optional-dependencies]
@@ -20,7 +21,6 @@ foundry = [
     "azure-identity>=1.27.0,<2",
     "openai>=3.59.0,<4",
     "pydantic-settings>=2.16.3,<3",
-    "python-dotenv>=1.0.1,<2",
     "azure-monitor-opentelemetry>=1.8.12,<2",
 ]
 # Hold the meta-package at the unaffected version until Microsoft updates its security guidance.

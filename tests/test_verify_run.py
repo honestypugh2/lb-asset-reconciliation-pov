@@ -23,11 +23,11 @@ def _run_dir(root: Path, flag: str) -> Path:
         )
     data = root / "raw" / "2026-11-01"
     data.mkdir(parents=True)
-    (data / "alm_asset.csv").write_text("serial_number\nA1\n", encoding="utf-8")
+    (data / "assets.csv").write_text("serial_number\nA1\n", encoding="utf-8")
     import hashlib
 
-    sha = hashlib.sha256((data / "alm_asset.csv").read_bytes()).hexdigest()
-    manifest = {"snapshots": {"2026-11-01": {"alm": {"file": "alm_asset.csv", "sha256": sha}}},
+    sha = hashlib.sha256((data / "assets.csv").read_bytes()).hexdigest()
+    manifest = {"snapshots": {"2026-11-01": {"alm": {"file": "assets.csv", "sha256": sha}}},
                 "effective_rules_sha256": "r1"}  # fmt: skip
     (run / "run_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     return run

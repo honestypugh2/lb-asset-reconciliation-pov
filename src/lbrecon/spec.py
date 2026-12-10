@@ -37,7 +37,7 @@ def report_specs(n_snapshots: int) -> dict[str, ReportSpec]:
             title="User Assignment Report",
             purpose="Primary user of each device; validated when assigned_to and Last Logged in User match "
             "consistently; One Device Policy exceptions highlighted.",
-            match_rule="serial number in alm_asset.csv AND S1_last_logged.csv",
+            match_rule="serial number in asset AND discovery exports",
             columns=(
                 "serial_number",
                 "Name",
@@ -52,7 +52,7 @@ def report_specs(n_snapshots: int) -> dict[str, ReportSpec]:
             title="Status Report",
             purpose="Validate Status and Substatus independently. Discovered devices should be In use / "
             "Deployed; Deployed devices not discovered are flagged for manual verification.",
-            match_rule="every alm_asset.csv record; S1 fields blank when not discovered",
+            match_rule="every asset export record; discovery fields blank when not discovered",
             columns=(
                 "serial_number",
                 "Name",
@@ -66,9 +66,9 @@ def report_specs(n_snapshots: int) -> dict[str, ReportSpec]:
         "r3": ReportSpec(
             sheet="3_Mismatch",
             title="Mismatch Report",
-            purpose="Broken or inconsistent alm_asset / cmdb_ci relationships. Only records with at least one "
+            purpose="Broken or inconsistent asset / configuration-item relationships. Only records with at least one "
             "mismatch are included.",
-            match_rule="serial number in alm_asset.csv AND cmdb_ci.csv; compare CI name, assigned_to, "
+            match_rule="serial number in asset AND configuration-item exports; compare CI name, assigned_to, "
             "install_status, substatus",
             columns=(
                 "serial_number (alm)",

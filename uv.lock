@@ -2575,6 +2575,7 @@ dependencies = [
     { name = "openpyxl" },
     { name = "pandas" },
     { name = "pydantic" },
+    { name = "python-dotenv" },
     { name = "pyyaml" },
 ]
 
@@ -2595,7 +2596,6 @@ foundry = [
     { name = "azure-monitor-opentelemetry" },
     { name = "openai" },
     { name = "pydantic-settings" },
-    { name = "python-dotenv" },
 ]
 polars = [
     { name = "polars" },
@@ -2627,7 +2627,7 @@ requires-dist = [
     { name = "pyright", marker = "extra == 'dev'", specifier = ">=1.1.414,<2" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.2.0,<10" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1.0,<8" },
-    { name = "python-dotenv", marker = "extra == 'foundry'", specifier = ">=1.0.1,<2" },
+    { name = "python-dotenv", specifier = ">=1.0.1,<2" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.3,<1" },
     { name = "types-pyyaml", marker = "extra == 'dev'" },

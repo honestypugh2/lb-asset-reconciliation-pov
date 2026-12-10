@@ -35,6 +35,9 @@ uv run --no-dev lbrecon --data data/raw --out output --run-id review --no-overla
 ```
 
 1. Put each snapshot's three CSVs in an ISO-date folder under `data/raw/`.
+   Copy [`.env.example`](./.env.example) to ignored `.env` and set
+   `LBRECON_ALM_FILE`, `LBRECON_CMDB_FILE`, and `LBRECON_DISCOVERY_FILE` to your
+   filenames or filename globs. Generic defaults work without an env file.
    See the [input layout and headers](./data/raw/README.md).
 2. Review [default rules](./docs/rules.md). For customer-specific exceptions, copy
    [the overlay template](./config/rules.local.example.yaml) to ignored
@@ -44,7 +47,7 @@ uv run --no-dev lbrecon --data data/raw --out output --run-id review --no-overla
 
 Outputs include a workbook, per-sheet CSVs, and `run_manifest.json`.
 Standard report columns and sheet names are fixed by [spec.py](./src/lbrecon/spec.py).
-The offline engine needs only pandas, openpyxl, PyYAML, and pydantic.
+The offline engine uses pandas, openpyxl, PyYAML, pydantic, and python-dotenv.
 `python -m pip install .` (or `-r requirements.txt`) installs the project into
 an isolated Python 3.12 environment using dependency ranges, not the uv lock.
 An installed wheel includes generic default rules. Outside a checkout, use

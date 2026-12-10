@@ -27,12 +27,14 @@ def build_map(run: Path) -> Path:
             ROOT / path
             for path in (
                 "src/lbrecon/cli.py",
+                "src/lbrecon/io.py",
                 "src/lbrecon/reports.py",
                 "src/lbrecon/spec.py",
                 "src/lbrecon/review_edition.py",
                 "src/lbrecon/artifacts.py",
                 "scripts/render_presentations.py",
                 "scripts/link_readouts.py",
+                "scripts/combine_readouts.py",
                 "workflows/review_workflow.py",
                 "infra/main.bicep",
             )
