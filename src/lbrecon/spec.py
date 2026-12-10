@@ -1,8 +1,9 @@
-"""Project report specification, encoded as data.
+"""Fixed report columns and checks for report structure and consistency.
 
-The column lists below are copied from the specification, in order. ``check_reports`` proves, on
-every run, that each report starts with exactly these columns and that Report 3 holds only
-mismatches. The result is written to the workbook as ``0_Spec_Check`` so the customer can see it.
+``check_reports`` checks the required leading columns, mismatch-only Report 3,
+Report 1 serial uniqueness, and flag/reason presence. Results appear in
+``0_Spec_Check``. PASS means these constraints passed, not that assignments or
+ownership have been verified.
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ def _per_snapshot(field: str, n: int) -> list[str]:
 
 
 def report_specs(n_snapshots: int) -> dict[str, ReportSpec]:
-    """The three reports for ``n_snapshots`` snapshots (3 for the POC set)."""
+    """Return the three standard report definitions for the given snapshot count."""
     n = n_snapshots
     return {
         "r1": ReportSpec(

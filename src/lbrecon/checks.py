@@ -1,17 +1,17 @@
-"""Reusable historical checks, defined in YAML: new checks need no code changes.
+"""Additional read-only checks over exported snapshots, configured in YAML.
 
-The standard reports are fixed by the project specification (``reports.py``). This module lets the same
-engine answer *other* historical questions over the same exports, for example the Oct 29 categories
-"bad configuration names" and "bad status", or any future data-quality question the customer writes down.
+Use the supported check kinds below to ask questions beyond the standard reports
+without changing Python code. Results are separate findings, not changes to the
+fixed report definitions in ``spec.py`` or proof that source records are wrong.
 
 Three kinds of check, each validated with pydantic before any data is read:
 
 ``rule``      one source; list the rows that meet every condition
               (e.g. deployed assets with no assigned user).
 ``compare``   two sources joined on serial number; list the rows where any field pair differs
-              (e.g. SentinelOne computer name vs. ALM configuration name).
+              (e.g. SentinelOne computer name vs. the asset's configuration name).
 ``presence``  two sources; list left rows that are present (or absent) in the right source
-              (e.g. CIs marked Pending Install that are active in discovery).
+              (e.g. configuration items marked Pending Install but present in discovery).
 
 Results are added to the workbook as ``X_<check id>`` sheets and counted on the Summary sheet.
 Every check is read-only and deterministic, like the rest of the engine.

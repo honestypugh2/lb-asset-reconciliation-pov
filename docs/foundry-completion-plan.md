@@ -1,8 +1,9 @@
-# Extending the provisioned and tested Foundry hybrid solution
+# Foundry roadmap: remaining validation and future capabilities
 
-The Foundry hybrid solution already exists: its Azure foundation has been
-provisioned and an Agent Service hybrid run has completed. This guide describes
-extensions to that tested baseline, not a proposal to build Foundry from scratch.
+The existing baseline has a provisioned Azure foundation and a completed
+Agent Service prompt-agent run. This roadmap separates additional evidence
+needed for that baseline from new capabilities that still need implementation.
+It is not a live environment inventory or authorization to perform the steps.
 
 The distinction is:
 
@@ -17,10 +18,10 @@ The distinction is:
   and separate verification of native agent/model trace correlation.
   Model-router use also requires execution-path verification.
 
-**What "optional" means elsewhere in this repository:** the deterministic rules
-engine can run without the AI layer. It does **not** mean the Foundry solution
-is hypothetical, unprovisioned or untested, or that Foundry can be omitted from
-the hybrid solution's scope.
+**Optional means selectable, not hypothetical:** the rules engine can run without
+AI. Selecting the Foundry hybrid adds its cloud execution, data approvals and
+costs. A completed inference run does not establish ownership accuracy or a
+completed managed evaluation.
 
 The deterministic engine, fixed reports and human verification remain
 authoritative. This guide does not authorize additional resource changes,

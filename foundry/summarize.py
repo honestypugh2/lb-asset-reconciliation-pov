@@ -1,13 +1,14 @@
-"""OPTIONAL: plain-language executive summary of a run via Microsoft Foundry (model router by default),
-Foundry Local or Ollama.
+"""Optional model-written briefing from a run's Summary.csv.
 
-Privacy design: ONLY the aggregate metrics in Summary.csv (counts per flag) are sent to the model.
-No serial numbers, device names, user names or user IDs leave the machine. The prompt instructs the
-model to use only the numbers provided.
+Uses the configured Foundry, Foundry Local or Ollama chat deployment; no router
+is selected automatically. Sends Summary metric names and values, including
+snapshot labels, not source rows. Unlike ai_review.py, this helper checks
+characters but does not allowlist metric titles. Inspect and approve Summary.csv
+before cloud use. The prompt asks for grounded numbers; people must verify them.
 
     pip install -r requirements-foundry.txt
     cp .env.example .env   # set LLM_PROVIDER and the matching endpoint
-    az login
+    az login   # cloud only; separate authorization is required
     python -m foundry.summarize --manifest-dir output/<run-id>
 """
 

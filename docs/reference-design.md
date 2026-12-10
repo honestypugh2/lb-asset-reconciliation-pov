@@ -30,11 +30,12 @@ The [implementation architecture](./architecture.md) and
 
 ![Five-lane reference architecture](./diagrams/previews/reference-overview.svg)
 
-The lanes retain the reference design's responsibilities:
+The lanes group responsibilities; they are not five automatically executed stages:
 
-1. **Approved exports:** ALM hardware assets, CMDB computer CIs and SentinelOne
-   observations; approved private exceptions; a separately reviewed answer
-   sample only if available.
+1. **Approved exports:** ServiceNow Asset Lifecycle Management (ALM) hardware
+   assets, Configuration Management Database (CMDB) computer configuration items
+   (CIs) and SentinelOne observations; approved private exceptions; a separately
+   reviewed answer sample only if available.
 2. **Secure workspace:** input contracts and normalization, deterministic rules,
    required reports, data-quality findings and run provenance.
 3. **Microsoft Foundry / AI choices:** decision triage, evaluation, analyst
@@ -114,9 +115,10 @@ technician, ownership or lifecycle exceptions.
 ![Human review and manual hand-off workflow](./diagrams/previews/reference-handoff.svg)
 
 Reviewers inspect the evidence and any advisory suggestions, then approve,
-reject, edit or defer through the supported review process. The
+reject or edit through the supported console review process. The
 [local workflow](../workflows/review_workflow.py) persists private decisions
-and hand-off records.
+and hand-off records. Investigation can continue outside that workflow; there
+is no separate console `defer` answer.
 
 An administration ticket or source correction happens separately through
 authorized organizational processes; this repository does not create tickets

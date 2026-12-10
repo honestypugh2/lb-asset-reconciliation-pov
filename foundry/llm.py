@@ -1,12 +1,14 @@
-"""One model client for every pattern: cloud Foundry, Foundry Local, or Ollama.
+"""Chat client for direct triage, summaries and aggregate AI review.
 
-This client requires OpenAI-compatible chat endpoints, so the rest of the code does not change when the
-customer decides where data may be processed (see docs/patterns.md, Pattern A).
+These callers use OpenAI-compatible chat endpoints. The separate versioned
+Agent Service runner does not use this chat client.
 
     LLM_PROVIDER=foundry        -> Foundry project in your Azure tenant (Entra ID auth, no keys)
-    LLM_PROVIDER=foundry_local  -> Foundry Local on the same machine (no data leaves the device)
-    LLM_PROVIDER=ollama         -> a locally running Ollama service
+    LLM_PROVIDER=foundry_local  -> an already-running compatible Foundry Local endpoint
+    LLM_PROVIDER=ollama         -> an already-running Ollama endpoint
 
+Locality depends on the endpoint, not the provider label. Loopback is accepted;
+trusted-host exceptions require independent same-device verification.
 Settings are validated by foundry/settings.py (pydantic-settings); see .env.example.
 """
 

@@ -1,4 +1,10 @@
-"""Durable policy-grounded Foundry Agent Service hybrid (separate from direct-model baseline)."""
+"""Call a versioned Foundry prompt agent with minimized report evidence.
+
+The local runner validates policy, responses and suggestions, saves resumable
+checkpoints, and exports metadata-only traces. The cloud agent has no tools;
+it does not run reconciliation or update source systems. This is separate from
+direct-model triage and the future hosted Agent Framework orchestrator.
+"""
 
 from __future__ import annotations
 

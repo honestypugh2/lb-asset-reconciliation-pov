@@ -1,5 +1,11 @@
 # Input data (git-ignored)
 
+Each snapshot contains three CSV exports: ServiceNow Asset Lifecycle Management
+(ALM) assets, Configuration Management Database (CMDB) configuration items, and
+SentinelOne discovery observations. The tool reads these files without connecting
+to either source system. Export presence describes the supplied snapshot, not
+necessarily current device activity.
+
 Create one folder per snapshot. Folder names must sort chronologically. Use ISO dates:
 
 ```

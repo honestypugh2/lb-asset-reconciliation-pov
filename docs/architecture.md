@@ -1,11 +1,21 @@
 # Architecture
 
-**Rules decide. Foundry assists. People verify.** The project combines
-authoritative rules-based validation of approved CSV exports, the versioned
-Foundry policy-agent assistance path, evaluation and human verification.
-Only the rules-engine component runs offline; approved Foundry calls cross the
-cloud boundary. It is not a live asset-system connector, hosted application,
-automated remediation service, or continuous synchronization pipeline.
+**Rules decide. Foundry assists. People verify.** The local engine reads approved
+CSV exports, compares them using configured rules, and writes the baseline
+workbook and CSV reports. Optional Foundry assistance reads minimized evidence
+from those saved results and writes separate suggestions. Asset Management
+investigates the findings and verifies proposed changes.
+
+The inputs are ServiceNow Asset Lifecycle Management (ALM) assets,
+Configuration Management Database (CMDB) configuration items and SentinelOne
+discovery observations. The engine is deterministic and network-free; Foundry
+calls cross a separately approved cloud boundary. Nothing connects to or updates
+the asset systems. This is not a hosted application, automated remediation
+service or continuous synchronization pipeline.
+
+The implemented cloud agent is a **tool-free prompt agent** called by a local
+runner. The local Agent Framework console workflow records human review.
+Neither is the **future hosted Agent Framework orchestrator** described below.
 
 ## Architecture diagrams
 
@@ -156,9 +166,14 @@ timestamped metadata are not promised identical.
 | Isolated human-review CSVs | Decisions and manual hand-off; never source-system updates |
 | Isolated historical AI review JSON | Aggregate-grounded, requirement-cited advisory explanation |
 
-Report 1 contains the relevant ALM/discovery population, not every input row.
-Supporting relationship and DQ sheets expose other findings. The queue counts
-findings, not deduplicated devices. See [requirements](./requirements.md) for scope.
+Report 1 contains serial keys found somewhere in both the ALM and discovery
+window, not every input row or necessarily a same-snapshot match. Supporting
+relationship and data-quality (DQ) sheets expose other findings. Report and
+queue counts are rows/findings, not a deduplicated device total; some sheets
+count users or repeated source/snapshot issues. A flag is a request for review,
+not proof that a source record is wrong. Specification PASS verifies the checked
+output contracts, not ownership accuracy. See [rules](./rules.md#reports) for flag
+meanings and [requirements](./requirements.md) for queue scope.
 
 ## Optional checks and AI
 

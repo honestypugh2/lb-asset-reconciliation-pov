@@ -54,3 +54,5 @@ config/*.local.*
 coverage.xml
 artifacts/
 .mypy_cache/
+
+scripts/clarify_readout.py

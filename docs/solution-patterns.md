@@ -32,8 +32,8 @@ not replacements for confirmed policy or independent ownership evidence.
 Keep export parsing, normalization, joins, policy checks and fixed reports in
 the deterministic engine. Use the existing Foundry policy agent to suggest
 review actions and explain selected exceptions; local safeguards and people
-remain in control. This preserves reproducibility without paying model costs
-or transmitting records for comparisons that ordinary code can perform exactly.
+remain in control. This keeps exact comparisons reproducible and local; model costs and data
+transfer apply only when the separate assistance path is used.
 
 Foundry could later orchestrate the entire workflow by invoking the engine as
 a controlled tool. That would not make every step an LLM task. This orchestration
@@ -75,10 +75,10 @@ offline interactive HTML generation from those same diagram components.
 ## Policy-agent Foundry hybrid and evaluations
 
 The existing versioned policy agent supplies advisory decisions from independent,
-row-tokenized structured evidence. The deterministic reports remain authoritative;
-local safeguards run before Asset Management review. "AI optional" means the core
-can run without inference; it must not label AI as optional *inside* the chosen
-Foundry hybrid. Within that solution, Agent Service is an implemented component.
+row-tokenized structured evidence. The deterministic reports remain the baseline;
+local safeguards run before Asset Management review. Select rules-only operation
+when no inference is needed. Selecting this hybrid explicitly adds Agent Service
+execution and its separate data, telemetry and cost approvals.
 
 The [editable evaluation workflow](./diagrams/agent-evaluation.drawio) adds
 evaluation as a separate stage after saved, locally guarded decisions:

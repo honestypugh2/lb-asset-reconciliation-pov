@@ -1,5 +1,18 @@
 # Exported-evidence review requirements
 
+This guide explains what the reports and review companions can demonstrate,
+and which questions still need a policy decision or human investigation.
+"Evidence available" means there is material to review, not that the requirement
+has automatically been met.
+
+ALM is Asset Lifecycle Management; CMDB is Configuration Management Database.
+Their exports describe recorded assets and configuration items (CIs).
+SentinelOne supplies discovery observations. None is a live connection here.
+In the table, R1, R2 and R3 refer to the three fixed standard reports;
+R3b/c are the supporting ALM-only and CMDB-only sheets. DQ means data quality.
+
+## Requirement registry
+
 `lbrecon.requirements.REQUIREMENTS` is an immutable tuple of frozen `Requirement`
 records (`id`, `title`, `ask`, `evidence`, `unresolved_policy`). Optional advisory
 agents can import it without networking or reading row-level records.
@@ -69,6 +82,10 @@ Entirely blank ALM status and absent ALM are ambiguous in that legacy format.
 Compact runs without structured evidence fail with regeneration guidance.
 
 ## Queue scope and bounded rendering
+
+The unified queue brings findings from several reports into one review list;
+it is not a deduplicated asset inventory. A flag signals a review question, not
+a proven source-system error.
 
 The unified queue includes actionable R1/R2 flags, all mismatch/relationship rows,
 multi-device users, proposed assignments and **all** DQ rows. Counts are findings,

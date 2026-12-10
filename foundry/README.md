@@ -2,29 +2,32 @@
 
 **Rules decide. Foundry assists. People verify.**
 
-This repository implements a rules-first, Foundry-assisted reconciliation
-solution. The existing policy-agent hybrid is its primary Foundry path.
-Rules produce the authoritative reports, Foundry supplies guarded advisory
-decisions, and Asset Management verifies every proposed change.
+The modules here add advisory help **after** the local engine has produced its
+reports. The primary Foundry path sends minimized evidence to an existing
+versioned policy prompt agent, checks its response locally, and saves suggestions
+separately. Asset Management still investigates and verifies every proposed
+change. A report flag or a suggestion that passes these checks is not proof of
+an error or of correct ownership.
 
-The **rules-engine component** (`src/lbrecon`) is deterministic, network-free
-and independently runnable. The **whole hybrid solution is not offline**:
-approved agent execution and managed evaluation communicate with Foundry.
-This separation prevents model output from silently changing deterministic
-flags or writing to ServiceNow/SentinelOne; it does not make Foundry hypothetical.
-For provisioning boundaries, data preparation, the versioned prompt, model
-response, local safeguards and evaluation usage, start with the
-[current-state Foundry walkthrough](../docs/hybrid-agent.md).
-This page is the command/reference catalog. Optional dependencies let the engine
-run independently; they do not imply that an existing tested Foundry hybrid is
-only a future design.
+Run the rules engine without these dependencies when no model assistance is
+needed. Agent execution and managed evaluation use cloud services; the engine
+remains deterministic and network-free. Neither path connects to or updates
+ServiceNow or SentinelOne.
 
-| Component | Script | Data boundary |
+Start with the [current-state walkthrough](../docs/hybrid-agent.md) for the full
+data flow; use this page to choose a module and find its commands. The current
+tool-free prompt agent is implemented and has historical run evidence.
+Hosted Agent Framework orchestration is a separate **future** capability.
+Evaluation adapters are implemented; their presence does not establish a
+completed live managed evaluation.
+
+| Component | Script / module | Data boundary |
 |---|---|---|
-| Summary | `summarize.py` | Aggregate counts only |
+| Summary | `summarize.py` | Summary metrics, including snapshot labels; no source rows |
 | Historical AI review | `ai_review.py` | Allowlisted Summary counts and manifest booleans/counts only; explicit execution |
 | Triage | `triage.py` | Pseudonymized evidence; cloud use requires approval and `--allow-row-data` |
 | Policy-grounded Agent Service hybrid | `agent_hybrid.py` | Token-only independent batches, approved policy safeguards, required metadata-only tracing; `--allow-row-data` required |
+| Policy prompt, evidence and safeguards | [policy_triage.py](policy_triage.py) | Local support module used by `agent_hybrid.py`; row-local user tokens, constrained responses and deterministic policy checks |
 | Evaluation | `evaluate.py` | Local deterministic scoring only; legacy `--log-to-foundry` fails before reading/uploading |
 | Saved policy-agent evaluation | `evaluate_agent.py` | Local, Foundry Evals, explicit fallback or both; managed submission requires `--allow-cloud`; no new agent/inference |
 | Retained Code Interpreter example—not used in historical results | `analyst_agent.py` | Separate execution/upload approval required; not the existing policy agent |
@@ -39,6 +42,26 @@ The direct-provider adapter defaults to a local provider; that default is not
 the selection for the separate policy-agent hybrid. Entra ID authentication is used for
 cloud Foundry. No model downloads, service startup, deployment or live validation
 are performed automatically.
+
+## Policy-agent support module
+
+[policy_triage.py](policy_triage.py) is part of the existing policy-agent
+execution path, not a separate agent or standalone command.
+[agent_hybrid.py](agent_hybrid.py) imports and calls its helpers to:
+
+- Define the versioned agent instructions and strict decision-response schema.
+- Build minimized evidence with fresh user tokens for each row, omitting serial
+  numbers and device names, and include the configured policy context.
+- Parse responses, require exact batch row coverage and bounded reasons, and
+  turn invalid batches into explicitly marked reviewer referrals.
+- Apply local safeguards for observed personal accounts, approved assignments,
+  snapshot consistency and multi-device exceptions. Proposals that violate
+  these checks become reviewer referrals rather than accepted suggestions.
+
+The runner sends the prepared payload to Foundry, applies these checks to the
+response, and records invalid-output and safeguard-override outcomes in the
+advisory results. The support module itself does not invoke models, provision
+resources or write to source systems.
 
 ## Setup and use
 
@@ -117,6 +140,11 @@ and `REQ-16` preserves unapproved CI equivalence policy. Counts cannot resolve
 these ambiguities; the model must retain `policy_unresolved`.
 
 ## Workflow, analyst demo and telemetry
+
+The summary helper sends the contents of `Summary.csv`, subject to a character
+check. Unlike `ai_review.py`, it does not allowlist metric titles or remove
+snapshot labels. Inspect that file and authorize its contents before a cloud
+summary; a character check is not a privacy or factual-accuracy check.
 
 See the [tracing contract](../docs/hybrid-agent.md#tracing-and-performance) for the
 Agent Service path. Custom metadata span ingestion does not verify a native

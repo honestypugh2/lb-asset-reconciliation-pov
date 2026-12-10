@@ -1,5 +1,9 @@
 # Running a reconciliation
 
+Use this workflow to turn approved CSV exports into a private review workbook.
+The tool does not connect to ServiceNow or SentinelOne. Findings guide human
+investigation; they are not instructions to correct a record automatically.
+
 1. Prepare Python 3.12 and install the core environment with
    `uv sync --frozen --no-dev`. See the [quick start](../README.md#quick-start).
 2. Place approved exports in one ISO-date folder per snapshot under `data/raw/`,
@@ -19,9 +23,12 @@
 5. Open `output/review/Asset_Reconciliation_review.xlsx`. Start with
    `0_Spec_Check`, then `Summary` and the data-quality sheets.
    The engine refuses to write a workbook when specification checks fail unless
-   explicitly overridden with `--no-strict`.
+   explicitly overridden with `--no-strict`. That override is diagnostic, not
+   acceptance of a failed workbook; a normal deliverable requires all PASS.
 6. Filter `review_flag` and inspect `reason`. Check source evidence for proposed
-   assignments; Asset Management verifies every suggestion.
+   assignments; Asset Management verifies every suggestion. Use the
+   [report populations and flag guide](./rules.md#reports), not the flag alone,
+   to interpret a finding.
 7. Retain the manifest with the workbook. It records input hashes, rules sources,
    effective rules hash, snapshot details, and `writes_to_source_systems: false`.
    Confirm the listed rules sources match the intended configuration.
@@ -31,6 +38,11 @@
 For more snapshots, extra YAML checks, or run-to-run comparisons, see [reuse](./reuse.md).
 For reference verification, see [reproducibility](./reproducibility.md).
 Azure and AI are optional; no model access is needed for the steps above.
+
+Do not add sheet totals as a device total. Counts describe report rows/findings;
+the same serial can appear in several sheets, and the multi-device sheet counts
+users. `VALIDATED`, `OK` and `NO ACTION` describe the rules' assessment of available
+exports, not verified ownership or proof of the current live asset state.
 
 ## Maintainer verification before enabling additional modes
 
@@ -53,6 +65,11 @@ approval of tagged AI suggestions. They do not establish live model quality.
 
 ## Hybrid and provider comparison
 
+This section runs **direct-model triage**, not the versioned Agent Service
+policy agent. Use the [Agent Service walkthrough](./hybrid-agent.md#execution-and-recovery)
+for that separate path. Neither path is the future hosted Agent Framework
+orchestrator; today the engine and command runners execute locally.
+
 Generate a run first, then configure already-running local endpoints privately:
 
 ```bash
@@ -71,6 +88,8 @@ report/sample/evidence hashes. It reports coverage, errors, guardrails, latency,
 agreement and optional suggestion precision; agreement is not correctness.
 Human decisions go to a separate private review directory; source reports and
 systems remain unchanged. No fixed customer row count is assumed.
+Reviewed labels are required for quality scoring. A successful call, valid JSON
+or a passed local safeguard is not a measured correct assignment.
 
 For long authorized cloud runs, inspect the deployment's request-per-minute limit
 and pace row requests accordingly. For example, a 10-request/minute limit needs
@@ -114,6 +133,25 @@ uv run python -m lbrecon.review_edition output/review --explanation-only
 
 This writes `Asset_Reconciliation_<run-id>_Explained.html`. It is offline and
 script-free; counts come from the selected run rather than a historical template.
+
+## Clarify an existing customer readout
+
+For a plain-language revision of an existing presentation, use:
+
+```bash
+uv run python -m scripts.clarify_readout \
+  --run-dir output/<run> \
+  --source output/<run>/existing-customer-readout.html \
+  --agent-verification output/<run>/triage/<tag>/Execution_Verification.json \
+  --out output/<revision>/Asset_Reconciliation_Complete.html
+```
+
+`--source` is required to preserve the original styling, detailed flag meanings
+and saved prompt/schema. `--agent-verification` is optional; supply it only for
+the saved run it verifies. The command writes a separate customer-facing
+presentation with numbered workflows and refuses to overwrite an existing
+output. It does not call a model or rerun reconciliation. A readability revision
+is not new inference, policy revalidation or an ownership-accuracy evaluation.
 
 ## One customer presentation
 

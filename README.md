@@ -4,24 +4,50 @@
 
 **Rules decide. Foundry assists. People verify.**
 
-A reusable, rules-first, Foundry-assisted reconciliation solution for ServiceNow
-hardware asset/CMDB exports and SentinelOne discovery exports. The deterministic
-rules-engine component reads local CSV files and creates authoritative reports.
-The existing versioned Foundry policy agent adds guarded advisory decisions;
-local and managed evaluation adapters support reviewed quality checks.
-Asset Management verifies every proposed change.
+This tool compares exported hardware inventory records and produces Excel and
+CSV reports for Asset Management to review. It reads dated ServiceNow Asset
+Lifecycle Management (ALM) asset exports, Configuration Management Database
+(CMDB) configuration-item exports, and SentinelOne discovery exports.
+It helps reviewers find assignment differences, lifecycle questions, missing
+relationships and input-quality issues.
 
-Only the rules-engine component and offline readouts are network-free—not the
-whole hybrid solution. Approved Foundry inference/evaluation uses cloud services.
-**Neither path connects to or updates ServiceNow or SentinelOne.**
+**It reads files, not live asset systems. It never connects to or updates
+ServiceNow or SentinelOne.** A flag is a review finding, not a proven error.
+Last logged-in user is evidence of use, not proof of ownership.
 
-| Report | Purpose | Sheets |
+| Who or what | Responsibility |
+|---|---|
+| Local rules engine | Apply configured rules consistently and produce the baseline reports; no network or model required |
+| Existing Foundry policy agent | Optionally suggest review actions from approved, minimized evidence; local checks reject unsupported suggestions |
+| Asset Management | Investigate findings, verify proposed changes and decide what to hand off through normal administration processes |
+
+The Foundry path uses cloud services; the rules engine and offline readouts do
+not. The current agent is a versioned prompt agent with no tools. A hosted
+Agent Framework workflow that calls the engine is a **future design**, not the
+current agent's execution model.
+
+## What the reports mean
+
+| Report | Review question | Sheets |
 |---|---|---|
-| User assignment | Compare assignment with observed login across snapshots | `1_User_Assignment`, `1b_Multi_Device_Users` |
-| Status | Evaluate install status and substatus independently against discovery | `2_Status` |
-| Mismatch | Identify ALM/CMDB field differences and missing relationships | `3_Mismatch`, `3b_ALM_only`, `3c_CMDB_only` |
-| Proposed assignments | Suggest assignments using approved rules or consistent login evidence | `4_Proposed_Assignments` |
-| Data quality | Surface input issues, duplicate serials, and formatting artifacts | `DQ_*` |
+| 1 — User assignment | Does recorded assignment agree with available login observations across snapshots? Which users appear on multiple devices? | `1_User_Assignment`, `1b_Multi_Device_Users` |
+| 2 — Status | Do install status and substatus independently agree with the configured discovery rules? | `2_Status` |
+| 3 — Mismatch | Which latest-snapshot ALM/CMDB field pairs differ, and which serials occur in only one source? | `3_Mismatch`, `3b_ALM_only`, `3c_CMDB_only` |
+| 4 — Proposed assignments | What assignment might be appropriate under configured rules or consistent login evidence, subject to verification? | `4_Proposed_Assignments` |
+| Data quality | What input issues, duplicate serials or formatting artifacts need investigation? | `DQ_*` |
+
+Start with `0_Spec_Check`, then `Summary` and the relevant report's `review_flag`
+and `reason`. All specification checks must be PASS for a normal deliverable;
+they check report structure and consistency, **not ownership accuracy**.
+`VALIDATED` means available assignment/login observations matched.
+`NO ACTION` means no discovery-based exception was raised under the selected
+rules; it does not certify the asset's state.
+
+Counts describe report rows or findings, not a deduplicated device total.
+The same device can appear in several sheets; multi-device sheets count users,
+and data-quality sheets can contain repeated source/snapshot findings.
+Explicitly labeled unique-serial metrics are separate. See the
+[report and flag guide](./docs/rules.md#reports) for populations and limitations.
 
 ## Quick start
 
@@ -42,8 +68,8 @@ uv run --no-dev lbrecon --data data/raw --out output --run-id review --no-overla
 2. Review [default rules](./docs/rules.md). For customer-specific exceptions, copy
    [the overlay template](./config/rules.local.example.yaml) to ignored
    `config/rules.local.yaml`. Omit `--no-overlay` to use it.
-3. Open `output/review/Asset_Reconciliation_review.xlsx`. Start with `0_Spec_Check`,
-   then `Summary`. Failed specification checks stop workbook creation by default.
+3. Open `output/review/Asset_Reconciliation_review.xlsx` and follow the report
+   guide above. Failed specification checks stop workbook creation by default.
 
 Outputs include a workbook, per-sheet CSVs, and `run_manifest.json`.
 Standard report columns and sheet names are fixed by [spec.py](./src/lbrecon/spec.py).
@@ -74,8 +100,12 @@ make sbom
 ```
 
 See [contributing](./CONTRIBUTING.md) and [security](./SECURITY.md).
-Tests use synthetic data only. Optional Azure resources require separate authorization;
-they are not required to run or test the engine.
+Tests use synthetic data only. Passing tests, valid model responses and local
+policy checks show code behavior, not accurate real-world ownership. Accuracy
+measurement requires independently reviewed labels. The saved-agent evaluation
+adapters support local and managed scoring, but implemented options are not
+evidence that a live managed evaluation ran. Optional Azure resources require
+separate authorization; they are not required to run or test the engine.
 
 ## Sharing and data handling
 

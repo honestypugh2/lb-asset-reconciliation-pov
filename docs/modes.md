@@ -6,11 +6,16 @@ systems.
 
 ## Rules only
 
-The three source types are ALM, CMDB and discovery, with one folder per historical
-snapshot. Input contracts report bad/missing values; normalization and approved
+The three source types are Asset Lifecycle Management (ALM) assets,
+Configuration Management Database (CMDB) configuration items and SentinelOne
+discovery observations, with one folder per historical snapshot.
+Input contracts report bad/missing values; normalization and approved
 rules determine serial matches, report flags and reasons. Standard columns/order
 are checked before Excel/CSV output. Some rows belong in supporting or data-quality
 sheets rather than Report 1. No model is called.
+
+Flags identify review findings, not proven errors. Counts describe report rows
+or findings, not unique devices across sheets. See [flag meanings](./rules.md#reading-flags).
 
 Same inputs, effective rules, options and engine version reproduce report cell
 values. XLSX bytes and timestamped manifest metadata are not promised identical.
@@ -20,6 +25,12 @@ verification excludes `Read_Me` and reports extra sheets separately. See
 [reproducibility](./reproducibility.md).
 
 ## Hybrid
+
+There are two implemented inference paths: direct-model triage through a selected
+provider, and the separate [versioned Foundry policy prompt agent](./hybrid-agent.md).
+Both start with saved engine reports and leave their flags unchanged.
+The hosted Agent Framework workflow that would call the engine as a tool is
+[future work](./hybrid-agent.md#target-foundry-hosted-agent-framework-orchestration).
 
 Rules remain authoritative. Triage selects all `REVIEW`/`DISCREPANCY` families by
 default; explicit `--flags` can restrict this. `ROWS` limits the sample, default 50.

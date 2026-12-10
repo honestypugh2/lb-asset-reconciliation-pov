@@ -1,14 +1,15 @@
-"""Input data contracts for the three exports, written with **pydantic** (no pandera, no pandas here).
+"""Required CSV headers and row-value checks for the three source exports.
 
 Each export row is validated against a pydantic model whose field aliases are the exact CSV headers.
 
 * A **missing column** is a hard error: the run stops before any report is built (see ``io.py``).
-* A **row that breaks a rule** (blank serial, unreadable date, blank status) is *not* fatal: historical
-  records are expected to be messy, which is the point of this project. Each one is listed in the
-  ``DQ_Input_Contract`` sheet so Asset Management can see it, and counted in the run manifest.
+* Invalid row values, such as a blank asset serial or unreadable date, do not stop
+  the run. Issues appear in ``DQ_Input_Contract``, subject to a per-file detail
+  limit; the manifest records counts and whether details were truncated.
 
-Contracts never change a value. Normalisation stays in ``normalize.py`` so results are unchanged.
-pandera remains a possible alternative later; this module keeps the engine's validation in one library.
+Checks use pydantic models without changing source values. Matching normalization
+is separate in ``normalize.py``. A passed input check is not proof of correct
+assignment or ownership.
 """
 
 from __future__ import annotations

@@ -1,21 +1,25 @@
-"""OPTIONAL: AI triage of the ambiguous Report 1 rows (Pattern: rules decide, AI triages, people approve).
+"""Optional direct-model suggestions for selected Report 1 review findings.
 
-The deterministic engine has already flagged every row. This script only looks at rows the rules could
-not settle (all REVIEW and DISCREPANCY families by default) and asks a structured-decision
-model to choose ONE permitted action. It never changes a review_flag and never writes to any system.
+The engine has already assigned flags. This script selects all REVIEW and
+DISCREPANCY families by default and asks a chat model for one permitted action
+per row. These flags are review questions, not proven assignment errors.
+Suggestions are saved separately; engine review_flag values and source systems
+are never changed. This is not the versioned Agent Service policy-agent runner.
 
 Select an approved deployed model explicitly. Model-reported confidence is not a calibrated quality
 measurement; compare suggestions against reviewed truth before using them to prioritize work.
 
 Privacy controls (on by default):
-  * --pseudonymize : user ids are replaced with tokens (U001, U002 ...) before sending and mapped back after.
-                      Device names and serials are never sent; rows are referenced by a row number.
+  * User ids are replaced with tokens (U001, U002 ...) and mapped back locally.
+    --no-pseudonymize disables tokenization; device names and serials are omitted either way.
+    Rows are referenced by a row number.
   * Row-level data goes to a CLOUD provider only with --allow-row-data (needs customer approval, see docs/patterns.md).
     Local providers (foundry_local, ollama) do not need the flag.
 
     python -m foundry.triage --run-dir output/<run-id> --max-rows 50 [--provider ollama] [--allow-row-data]
 
-Output: output/<run-id>/triage/triage_results.csv  (+ triage_manifest.json)
+Output: output/<run-id>/triage/<tag>/triage_results.csv (+ triage_manifest.json).
+Without --tag, files go directly under triage/.
 """
 
 from __future__ import annotations

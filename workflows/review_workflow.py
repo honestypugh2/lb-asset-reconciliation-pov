@@ -1,13 +1,15 @@
-"""Optional historical review workflow with a human approval step.
+"""Local console workflow for reviewing saved assignment suggestions.
 
-Flow:  load exceptions -> (optional) AI triage note -> HUMAN decision (approve / reject / edit) -> decision log
-The workflow pauses at the human step (request_info) and resumes when a reviewer answers. Approved rows are
-written to a CSV hand-off for the ServiceNow admin; nothing is written to ServiceNow.
+Reads Report 4 proposals or hash-validated tagged AI results; it does not call
+a model. Agent Framework pauses for a human approve/reject/edit answer, then
+resumes to save decisions and approved/edited rows in separate CSV hand-offs.
+It never changes source systems or the engine's reports. This is not the future
+Foundry-hosted orchestration service.
 
 Uses the installed Agent Framework 1.26.0 run/events/response API, tested with synthetic inputs only.
 
-    uv sync --extra workflow   (or: make setup)
-    python workflows/review_workflow.py --run-dir output/<run-id> --max-rows 5
+    uv sync --frozen --all-extras --group dev
+    python -m workflows.review_workflow --run-dir output/<run-id> --max-rows 5
 """
 
 import argparse

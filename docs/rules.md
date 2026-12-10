@@ -4,6 +4,11 @@
 [spec.py](../src/lbrecon/spec.py) defines the fixed report columns.
 Review defaults against each customer's export vocabulary before using results.
 
+ALM means Asset Lifecycle Management: the asset records exported from ServiceNow.
+CMDB means Configuration Management Database: the related configuration-item
+(CI) records. SentinelOne provides discovery and login observations. ALM supplies
+assignment authority; CMDB and observed logins are comparison evidence.
+
 ## Matching and input quality
 
 - Serial keys are trimmed, upper-cased, and stripped of configured characters.
@@ -17,13 +22,37 @@ Review defaults against each customer's export vocabulary before using results.
 
 ## Reports
 
-| Report | Behavior |
+| Report | Population and behavior |
 |---|---|
-| User assignment | Includes serials found in both ALM and discovery; compares assignment and observed login across snapshots |
-| Multi-device users | Flags non-shared logins observed on at least `multi_device_threshold` devices; labels configured exceptions |
-| Status | Evaluates install status and substatus independently against discovery |
-| Mismatch | Compares ALM and CMDB CI name, assignment, status, and substatus; excludes full matches |
+| User assignment (`1_User_Assignment`) | Includes serial keys present in ALM and discovery somewhere in the supplied window, not necessarily in the same snapshot; compares assignment and observed login per snapshot |
+| Multi-device users (`1b_Multi_Device_Users`) | One row per non-shared login meeting `multi_device_threshold` in at least one snapshot; labels configured exceptions |
+| Status (`2_Status`) | Includes ALM serial keys across the window, subject to `--computers-only`; evaluates install status and substatus independently against the configured discovery basis |
+| Mismatch (`3_Mismatch`) | Compares latest-snapshot ALM and CMDB CI name, assignment, status, and substatus; includes only matched serial keys with at least one differing field |
+| Relationship gaps (`3b_ALM_only`, `3c_CMDB_only`) | Latest-snapshot serial keys present in only one of ALM or CMDB |
 | Proposed assignments | Uses configured assignment rules first, then consistent single-login evidence; suggestions only |
+
+Counts refer to each report's rows, not a unique fleet total. The same serial can
+appear in several reports, one mismatch row can involve several fields, and
+data-quality rows can repeat a serial across sources or snapshots. The
+multi-device report counts users, not devices. Only metrics explicitly labeled
+unique serials should be read that way.
+
+### Reading flags
+
+| Flag or check | What it means — and what it does not mean |
+|---|---|
+| `VALIDATED` | All available nonblank login observations matched the assignment recorded for their snapshots; missing observations are not checked and ownership is not proven |
+| `DISCREPANCY` and its variants | Assignment and observed login differ in the recorded evidence; inspect the reason and history before deciding whether a correction is needed |
+| `REVIEW` and its variants | A rule requires investigation, for example an unassigned record, multiuser assignment or lifecycle conflict; this is not a proven error |
+| `NOT OBSERVED` / `SHARED LOGIN` | No login was recorded, or only shared/generic logins were observed; neither identifies an owner |
+| `OK` | Discovery evidence and both configured lifecycle expectations agree; the configuration still needs policy approval |
+| `MANUAL VERIFY` | The asset has the expected install status but is absent from the chosen discovery scope; check export coverage and actual lifecycle |
+| `NO ACTION` | No discovery-based exception was raised under the chosen routing; inspect the pair and reason, including the fallback described below |
+| `0_Spec_Check`: `PASS` | The checked report structure and consistency constraints passed; this is not an ownership or live-system accuracy check |
+
+`review_flag` is the overall routing label; `reason` explains the row.
+Report 2 also has separate `status_check` and `substatus_check` fields.
+These are `n/a` when not independently assessed, not silently passed.
 
 The current assignment shown in new proposed-assignment outputs comes from the
 latest snapshot containing an actual ALM record, including blank assignments.

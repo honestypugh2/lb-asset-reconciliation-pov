@@ -102,6 +102,11 @@ Use explicit model IDs and distinct tags for additional model comparisons.
 
 Cloud triage requires `ALLOW_ROW_DATA=1`; aggregate review requires
 `ALLOW_CLOUD=1`. Neither flag represents authorization by itself.
+Managed saved-agent evaluation separately requires `--allow-cloud` (or
+`ALLOW_EVAL_CLOUD=1` with `make agent-eval`); local evaluation does not send data.
+It scores already-saved decisions, not a new inference run. See the
+[evaluation modes](./solution-patterns.md#policy-agent-foundry-hybrid-and-evaluations)
+for local, managed, explicit fallback and combined behavior.
 The direct-model baseline does not initialize tracing. The separately versioned
 [Agent Service hybrid](./hybrid-agent.md) requires Application Insights configuration
 and exports metadata-only traces by default. Aggregate-review telemetry remains

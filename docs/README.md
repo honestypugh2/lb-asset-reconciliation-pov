@@ -14,6 +14,20 @@ creation, customer engagements, deployment outcomes, or private inventory.
 4. **Plan additional Foundry capabilities:** use the separate
    [completion roadmap](./foundry-completion-plan.md), not the current-state guide.
 
+## Reading the results
+
+The engine compares exported evidence; it does not discover live inventory or
+prove ownership. A report flag asks for review, not an automatic correction.
+Specification PASS and synthetic tests check the implementation, not business
+accuracy. Counts are report rows/findings unless explicitly labeled otherwise;
+do not sum sheets as unique devices.
+
+Use [rules and flag meanings](./rules.md#reports) to interpret a workbook.
+Use [evaluation boundaries](./hybrid-agent.md#evaluation-and-pilot-gates) to
+distinguish tested code, saved inference and quality measured against reviewed
+answers. The current Foundry prompt agent and local console-review workflow
+are separate from the [future hosted workflow](./hybrid-agent.md#target-foundry-hosted-agent-framework-orchestration).
+
 The table below is a reference catalog, not a second onboarding sequence.
 
 | Document | Audience and purpose |

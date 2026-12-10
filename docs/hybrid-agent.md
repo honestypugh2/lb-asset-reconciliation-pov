@@ -1,17 +1,25 @@
 # Foundry hybrid: current-state walkthrough
 
-This implemented path uses a versioned **Foundry Agent Service prompt agent**, not
-direct Chat Completions and not a container-hosted Agent Framework workflow.
-The local Python runner supplies independent tokenized batches; the managed
-agent has no tools, memory, source-system credentials or write permissions.
-The existing direct-model/provider baseline remains unchanged.
-Foundry is independently installed and operated; "optional" refers to the engine's
-dependency boundary, not a claim that the provisioned/tested hybrid is hypothetical.
-Deployment and run evidence belong in private outputs, not this generic guide.
-Saved-decision evaluation adapters are implemented and synthetically tested.
-Live managed evaluation, Decision scoring, native trace verification and hosted
-workflow orchestration remain separate work in the
-[completion roadmap](./foundry-completion-plan.md).
+This path asks a versioned **Foundry Agent Service prompt agent** to suggest how
+a person should review selected assignment findings. The engine first creates
+the reports locally. A local Python runner replaces user identifiers with tokens,
+sends independent batches to the cloud agent, checks the responses and saves
+advisory results separately. Asset Management makes the final judgment.
+
+The cloud agent has no tools, cross-batch memory, source-system credentials or
+write permissions. It cannot run the engine or change its reports. It is separate
+from both direct-model triage and the local Agent Framework human-review workflow.
+A container-hosted Agent Framework orchestrator is a **future design**.
+
+The policy-agent hybrid has historical execution evidence; private outputs hold
+the deployment/run records. This guide is not a new check of the live environment.
+Saved-decision evaluation adapters are implemented and synthetically tested,
+but that is not evidence of a completed live managed evaluation. Live managed
+evaluation, typed Decision scoring, native trace verification and hosted workflow
+orchestration remain distinct items in the [completion roadmap](./foundry-completion-plan.md).
+
+Read this guide in order for inputs, privacy, safeguards, execution and evaluation.
+The [Foundry reference](../foundry/README.md) lists commands for other utilities.
 
 ## Provisioning, identity and execution location
 
@@ -55,7 +63,9 @@ This is not only the narrower three-flag discrepancy/partial/multiuser subset.
 
 The input set is the generated `run_manifest.json`, `csv/1_User_Assignment.csv`,
 `report_evidence.json` and the matching effective rules. The original source
-exports are ALM Asset, CMDB CI and SentinelOne discovery CSVs for each snapshot.
+exports are ServiceNow Asset Lifecycle Management (ALM) assets, Configuration
+Management Database (CMDB) configuration items (CIs), and SentinelOne discovery
+CSVs for each snapshot.
 They are read by the offline engine, not uploaded wholesale by this runner.
 The runner refuses mismatched policy fingerprints before calling the service.
 Structured evidence preserves the actual snapshots even when report columns
@@ -263,14 +273,17 @@ amortized throughput. Never sum repeated row latencies as total run duration.
 
 ## Evaluation and pilot gates
 
-These different activities must not be conflated:
+Evaluation answers a different question from "did the code run?" Schema checks
+and local safeguards reject certain unsupported outputs; they cannot establish
+who owns a device. Use independently reviewed answers to score quality, and
+keep these evidence types separate:
 
 | Activity | Current behavior | What it establishes |
 |---|---|---|
-| Synthetic regression tests | Fake model responses exercise safeguards and recovery | Code behavior, not ownership accuracy |
+| Synthetic regression tests and local safeguards | Tests exercise known cases; runtime checks enforce response and policy constraints | Checked code behavior and allowed suggestions, not ownership accuracy |
 | Local deterministic evaluation | `foundry.evaluate` scores engine suggestions and flag families against reviewed truth | Precision/coverage only on the supplied labeled sample |
 | Advisory provider comparison | `foundry.compare_providers` validates comparable tagged runs and optionally scores suggested users against truth | Advisory agreement, coverage, errors/guardrails, latency and available labeled precision |
-| Managed Foundry evaluation | Saved-output Evals adapter with exact-match deterministic graders, explicit cloud approval and persisted IDs | Agreement with independently reviewed action/user labels; adapter implementation is not proof of a completed live run |
+| Managed Foundry evaluation | Saved-output Evals adapter with exact-match deterministic graders, explicit cloud approval and persisted IDs | After a completed run, agreement with independently reviewed action/user labels; implemented submission code alone establishes no quality result |
 
 Use the local evaluator after Asset Management creates an independently reviewed
 CSV with a unique, nonblank `serial_number` and `expected_user_id` and/or
