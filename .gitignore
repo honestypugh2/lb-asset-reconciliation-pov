@@ -56,3 +56,4 @@ artifacts/
 .mypy_cache/
 
 scripts/clarify_readout.py
+tests/test_presentations.py
