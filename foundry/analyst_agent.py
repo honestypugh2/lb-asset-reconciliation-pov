@@ -72,16 +72,16 @@ def main() -> None:
         project.get_openai_client(timeout=120, max_retries=1) as client,
         ExitStack() as cleanup,
     ):
-        files = []
+        file_ids: list[str] = []
         for path in paths:
             with path.open("rb") as handle:
                 uploaded = client.files.create(file=handle, purpose="assistants")
-            files.append(uploaded)
+            file_ids.append(uploaded.id)
             cleanup.callback(client.files.delete, uploaded.id)
         tools: list[Tool] = [
             CodeInterpreterTool(
                 container=AutoCodeInterpreterToolParam(
-                    file_ids=[f.id for f in files],
+                    file_ids=file_ids,
                     network_policy=ContainerNetworkPolicyDisabledParam(),
                 )
             ),
